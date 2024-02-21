@@ -1,4 +1,7 @@
+node_modules
 .cache
 package.json
 package-lock.json
 public
+tsconfig.json
+src/styles/global.css
