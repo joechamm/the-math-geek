@@ -6,11 +6,18 @@ const config: GatsbyConfig = {
     description: "A blog about math and programming",
     siteUrl: `https://www.themathgeek.pro`,
     navigation: [
-      { name: "About", path: "/about" },
+      { 
+        name: "About", 
+        path: "/about", 
+      },
       {
         name: "Contact",
         path: "/contact",
       },
+      {
+        name: "Blog",
+        path: "/blog",
+      }
     ],
   },
   graphqlTypegen: true,
@@ -21,16 +28,15 @@ const config: GatsbyConfig = {
     {
       resolve: "gatsby-plugin-manifest",
       options: {
-        // name: 'The Math Geek',
-        // short_name: 'Math Geek',
-        // start_url: '/',
-        // background_color: '#f7f0eb',
-        // theme_color: '#a2466c',
-        // display: 'standalone',
+        name: 'The Math Geek',
+        short_name: 'MathGeek',
+        start_url: '/',
+        background_color: '#f7f0eb',
+        theme_color: '#a2466c',
+        display: 'standalone',
         icon: "src/images/icon.png",
       },
     },
-    "gatsby-plugin-mdx",
     "gatsby-plugin-sharp",
     "gatsby-transformer-sharp",
     {
@@ -48,6 +54,23 @@ const config: GatsbyConfig = {
         path: "./src/pages/",
       },
       __key: "pages",
+    },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: "blog",
+        path: "./src/content",
+      }
+    },
+    {
+      resolve: "gatsby-plugin-mdx",
+      options: {
+        extensions: [".md", ".mdx"],
+        gatsbyRemarkPlugins: [
+          "gatsby-remark-images",
+          "gatsby-remark-copy-linked-files",
+        ],
+      },
     },
   ],
 }
