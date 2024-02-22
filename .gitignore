@@ -58,6 +58,9 @@ typings/
 .cache/
 public
 
+# graphql typegen files
+src/gatsby-types.d.ts
+
 # Mac files
 .DS_Store
 
