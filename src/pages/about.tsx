@@ -5,12 +5,11 @@ import { PageLayout } from "../components/PageLayout"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
 const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
-  const profileImage = data.profileImage
-    ? getImage(data.profileImage.childImageSharp)
-    : null
+  const profileImage = data.profileImage ? getImage(data.profileImage.childImageSharp) : null;
+  const headerImage = data.headerImage ? getImage(data.headerImage.childImageSharp) : null;
 
   return (
-    <PageLayout>
+    <PageLayout image={headerImage} title="About Me Page">
       <div className="container mx-auto px-4 lg:px-0">
         <h1 className="mb-8 text-4xl font-bold lg:text-5xl">About Me</h1>
         <span className="text-lg">
@@ -48,6 +47,11 @@ export default AboutPage
 export const query = graphql`
   query AboutPage {
     profileImage: file(relativePath: { eq: "profile.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(layout: FULL_WIDTH)
+      }
+    }
+    headerImage: file(relativePath: { eq: "header.png" }) {
       childImageSharp {
         gatsbyImageData(layout: FULL_WIDTH)
       }
