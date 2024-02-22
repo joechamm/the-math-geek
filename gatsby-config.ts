@@ -1,27 +1,25 @@
-import type { GatsbyConfig } from 'gatsby';
+import type { GatsbyConfig } from "gatsby"
 
 const config: GatsbyConfig = {
   siteMetadata: {
-    title: 'The Math Geek',
-    description: 'A blog about math and programming',
+    title: "The Math Geek",
+    description: "A blog about math and programming",
     siteUrl: `https://www.themathgeek.pro`,
     navigation: [
-      { name: 'About',
-        path: '/about' 
+      { name: "About", path: "/about" },
+      {
+        name: "Contact",
+        path: "/contact",
       },
-      { 
-        name: 'Contact',
-        path: '/contact'
-      } 
-    ]
+    ],
   },
   graphqlTypegen: true,
   plugins: [
-    'gatsby-plugin-emotion',
-    'gatsby-plugin-image',
-    'gatsby-plugin-postcss',
+    "gatsby-plugin-emotion",
+    "gatsby-plugin-image",
+    "gatsby-plugin-postcss",
     {
-      resolve: 'gatsby-plugin-manifest',
+      resolve: "gatsby-plugin-manifest",
       options: {
         // name: 'The Math Geek',
         // short_name: 'Math Geek',
@@ -29,29 +27,29 @@ const config: GatsbyConfig = {
         // background_color: '#f7f0eb',
         // theme_color: '#a2466c',
         // display: 'standalone',
-        icon: 'src/images/icon.png',
+        icon: "src/images/icon.png",
       },
     },
-    'gatsby-plugin-mdx',
-    'gatsby-plugin-sharp',
-    'gatsby-transformer-sharp',
+    "gatsby-plugin-mdx",
+    "gatsby-plugin-sharp",
+    "gatsby-transformer-sharp",
     {
-      resolve: 'gatsby-source-filesystem',
+      resolve: "gatsby-source-filesystem",
       options: {
-        name: 'images',
-        path: './src/images/',
+        name: "images",
+        path: "./src/images/",
       },
-      __key: 'images',
+      __key: "images",
     },
     {
-      resolve: 'gatsby-source-filesystem',
+      resolve: "gatsby-source-filesystem",
       options: {
-        name: 'pages',
-        path: './src/pages/',
+        name: "pages",
+        path: "./src/pages/",
       },
-      __key: 'pages',
-    },    
-  ]
-};
+      __key: "pages",
+    },
+  ],
+}
 
-export default config;
+export default config
