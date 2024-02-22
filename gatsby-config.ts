@@ -5,6 +5,15 @@ const config: GatsbyConfig = {
     title: 'The Math Geek',
     description: 'A blog about math and programming',
     siteUrl: `https://www.themathgeek.pro`,
+    navigation: [
+      { name: 'About',
+        path: '/about' 
+      },
+      { 
+        name: 'Contact',
+        path: '/contact'
+      } 
+    ]
   },
   graphqlTypegen: true,
   plugins: [
