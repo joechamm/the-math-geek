@@ -4,15 +4,12 @@ import * as React from "react"
 import { PageLayout } from "../components/PageLayout"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
-const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
-  data,
-}) => {
-  const contactImage = data.contactImage
-    ? getImage(data.contactImage.childImageSharp)
-    : null
+const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({ data }) => {
+  const contactImage = data.contactImage ? getImage(data.contactImage.childImageSharp) : null;
+  const profileImage = data.profileImage ? getImage(data.profileImage.childImageSharp) : null;
 
   return (
-    <PageLayout>
+    <PageLayout image={contactImage} title="Contact Page">
       <div className="container mx-auto px-4 lg:px-0">
         <h1 className="mb-8 text-4xl font-bold lg:text-5xl">Contact Me</h1>
         <span className="text-lg">
@@ -22,10 +19,10 @@ const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
           </p>
         </span>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-          {contactImage && (
+          {profileImage && (
             <div className="w-full sm:w-1/5">
               <GatsbyImage
-                image={contactImage}
+                image={profileImage}
                 alt="Profile picture"
                 className="w-full"
               />
@@ -43,6 +40,11 @@ export default ContactPage
 export const query = graphql`
   query ContactPage {
     contactImage: file(relativePath: { eq: "contact.jpg" }) {
+      childImageSharp {
+        gatsbyImageData(layout: FULL_WIDTH)
+      }
+    }
+    profileImage: file(relativePath: { eq: "profile.jpg" }) {
       childImageSharp {
         gatsbyImageData(layout: FULL_WIDTH)
       }
