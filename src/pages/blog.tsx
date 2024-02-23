@@ -1,12 +1,13 @@
 // ./src/pages/blog.tsx
-import { graphql, Link, PageProps } from 'gatsby';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
-import React from 'react';
-import { PageLayout } from '../components/PageLayout';
-
+import { graphql, Link, PageProps } from "gatsby"
+import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import React from "react"
+import { PageLayout } from "../components/PageLayout"
 
 const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
-  const headerImage = data.headerImage ? getImage(data.headerImage.childImageSharp) : null;
+  const headerImage = data.headerImage
+    ? getImage(data.headerImage.childImageSharp)
+    : null
 
   return (
     <PageLayout image={headerImage} title="The Math Geek Blog">
@@ -17,12 +18,18 @@ const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
               to={`/blog/${node.frontmatter?.slug}`}
               className="flex items-center overflow-hidden rounded-lg border border-gray-400"
             >
-              <div className='flex-1 md:h-72 md:w-64'>
+              <div className="flex-1 md:h-72 md:w-64">
                 {node.frontmatter?.featuredImage && (
-                  <GatsbyImage image={getImage(node.frontmatter.featuredImage.childImageSharp)!} alt="" className="h-full w-full" />
+                  <GatsbyImage
+                    image={
+                      getImage(node.frontmatter.featuredImage.childImageSharp)!
+                    }
+                    alt=""
+                    className="h-full w-full"
+                  />
                 )}
               </div>
-              <div className='flex-1 p-6'>
+              <div className="flex-1 p-6">
                 <h2 className="mb-4 text-xl font-bold">
                   {node.frontmatter?.title}
                 </h2>
@@ -36,10 +43,10 @@ const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
         ))}
       </ul>
     </PageLayout>
-  );
-};
+  )
+}
 
-export default BlogPage;
+export default BlogPage
 
 export const query = graphql`
   query BlogPage {
@@ -68,4 +75,4 @@ export const query = graphql`
       }
     }
   }
-`;
+`

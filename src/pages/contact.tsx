@@ -4,9 +4,15 @@ import * as React from "react"
 import { PageLayout } from "../components/PageLayout"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
-const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({ data }) => {
-  const contactImage = data.contactImage ? getImage(data.contactImage.childImageSharp) : null;
-  const profileImage = data.profileImage ? getImage(data.profileImage.childImageSharp) : null;
+const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
+  data,
+}) => {
+  const contactImage = data.contactImage
+    ? getImage(data.contactImage.childImageSharp)
+    : null
+  const profileImage = data.profileImage
+    ? getImage(data.profileImage.childImageSharp)
+    : null
 
   return (
     <PageLayout image={contactImage} title="Contact Page">

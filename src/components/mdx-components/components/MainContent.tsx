@@ -1,9 +1,9 @@
 // ./src/components/mdx-components/components/MainContent.tsx
-import styled from "@emotion/styled";
-import tw from "twin.macro";
+import styled from "@emotion/styled"
+import tw from "twin.macro"
 
 export const MainContent = styled.article`
-${tw`max-w-4xl px-4 py-12 mx-auto my-12 text-black lg:border lg:border-gray-200 lg:p-12`};
+  ${tw`max-w-4xl px-4 py-12 mx-auto my-12 text-black lg:border lg:border-gray-200 lg:p-12`};
 
   &&& {
     .gatsby-resp-image-wrapper {
@@ -17,4 +17,4 @@ ${tw`max-w-4xl px-4 py-12 mx-auto my-12 text-black lg:border lg:border-gray-200 
       }
     }
   }
-`;
+`

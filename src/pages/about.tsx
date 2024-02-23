@@ -5,8 +5,12 @@ import { PageLayout } from "../components/PageLayout"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 
 const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
-  const profileImage = data.profileImage ? getImage(data.profileImage.childImageSharp) : null;
-  const headerImage = data.headerImage ? getImage(data.headerImage.childImageSharp) : null;
+  const profileImage = data.profileImage
+    ? getImage(data.profileImage.childImageSharp)
+    : null
+  const headerImage = data.headerImage
+    ? getImage(data.headerImage.childImageSharp)
+    : null
 
   return (
     <PageLayout image={headerImage} title="About Me Page">

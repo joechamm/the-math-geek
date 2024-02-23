@@ -5,7 +5,9 @@ import * as React from "react"
 import { PageLayout } from "../components/PageLayout"
 
 const IndexPage: React.FC<PageProps<Queries.IndexPageQuery>> = ({ data }) => {
-  const image = data.headerImage ? getImage(data.headerImage.childImageSharp) : null;
+  const image = data.headerImage
+    ? getImage(data.headerImage.childImageSharp)
+    : null
 
   return (
     <PageLayout image={image} title="The Math Geek">
@@ -28,6 +30,6 @@ export const pageQuery = graphql`
       }
     }
   }
-`;
+`
 
 export const Head: HeadFC = () => <title>The Math Geek Home Page</title>
