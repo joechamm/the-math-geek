@@ -1,7 +1,33 @@
-// .eslintrc.js
 module.exports = {
-  globals: {
-    __PATH_PREFIX__: true,
+  env: {
+    browser: true,
+    es2021: true,
+    node: true
   },
-  extends: ["react-app", "prettier"],
+  extends: [
+    'standard-with-typescript',
+    'plugin:react/recommended'
+  ],
+  overrides: [
+    {
+      env: {
+        node: true
+      },
+      files: [
+        '.eslintrc.{js,cjs}'
+      ],
+      parserOptions: {
+        sourceType: 'script'
+      }
+    }
+  ],
+  parserOptions: {
+    ecmaVersion: 'latest',
+    sourceType: 'module'
+  },
+  plugins: [
+    'react'
+  ],
+  rules: {
+  }
 }

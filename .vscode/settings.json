@@ -1,3 +1,10 @@
 {
-  "cSpell.words": ["fontsource", "frontmatter", "tailwindcss"]
+  "cSpell.words": [
+    "fontsource",
+    "frontmatter",
+    "tailwindcss"
+  ],
+  "prettier.bracketSameLine": true,
+  "prettier.configPath": ".prettierrc",
+  "prettier.endOfLine": "auto"
 }

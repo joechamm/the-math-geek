@@ -58,8 +58,8 @@ typings/
 .cache/
 public
 
-# graphql typegen files
-gatsby-types.d.ts
+# gatsby types
+src/gatsby-types.d.ts
 
 # Mac files
 .DS_Store
@@ -70,3 +70,10 @@ yarn-error.log
 .pnp.js
 # Yarn Integrity file
 .yarn-integrity
+
+# yarn lockfile
+yarn.lock
+
+# vscode workspace settings
+.vscode/settings.json
+*.code-workspace
