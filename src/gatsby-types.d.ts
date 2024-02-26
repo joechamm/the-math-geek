@@ -2502,53 +2502,125 @@ type SitePluginSortInput = {
 };
 
 type SiteSiteMetadata = {
+  readonly author: Maybe<SiteSiteMetadataAuthor>;
   readonly description: Maybe<Scalars['String']>;
-  readonly navigation: Maybe<ReadonlyArray<Maybe<SiteSiteMetadataNavigation>>>;
+  readonly geo: Maybe<SiteSiteMetadataGeo>;
+  readonly menuLinks: Maybe<ReadonlyArray<Maybe<SiteSiteMetadataMenuLinks>>>;
+  readonly siteImage: Maybe<Scalars['String']>;
+  readonly siteKeywords: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly siteLanguage: Maybe<Scalars['String']>;
   readonly siteUrl: Maybe<Scalars['String']>;
   readonly title: Maybe<Scalars['String']>;
 };
 
+type SiteSiteMetadataAuthor = {
+  readonly email: Maybe<Scalars['String']>;
+  readonly linkedin: Maybe<Scalars['String']>;
+  readonly name: Maybe<Scalars['String']>;
+  readonly twitter: Maybe<Scalars['String']>;
+};
+
+type SiteSiteMetadataAuthorFieldSelector = {
+  readonly email: InputMaybe<FieldSelectorEnum>;
+  readonly linkedin: InputMaybe<FieldSelectorEnum>;
+  readonly name: InputMaybe<FieldSelectorEnum>;
+  readonly twitter: InputMaybe<FieldSelectorEnum>;
+};
+
+type SiteSiteMetadataAuthorFilterInput = {
+  readonly email: InputMaybe<StringQueryOperatorInput>;
+  readonly linkedin: InputMaybe<StringQueryOperatorInput>;
+  readonly name: InputMaybe<StringQueryOperatorInput>;
+  readonly twitter: InputMaybe<StringQueryOperatorInput>;
+};
+
+type SiteSiteMetadataAuthorSortInput = {
+  readonly email: InputMaybe<SortOrderEnum>;
+  readonly linkedin: InputMaybe<SortOrderEnum>;
+  readonly name: InputMaybe<SortOrderEnum>;
+  readonly twitter: InputMaybe<SortOrderEnum>;
+};
+
 type SiteSiteMetadataFieldSelector = {
+  readonly author: InputMaybe<SiteSiteMetadataAuthorFieldSelector>;
   readonly description: InputMaybe<FieldSelectorEnum>;
-  readonly navigation: InputMaybe<SiteSiteMetadataNavigationFieldSelector>;
+  readonly geo: InputMaybe<SiteSiteMetadataGeoFieldSelector>;
+  readonly menuLinks: InputMaybe<SiteSiteMetadataMenuLinksFieldSelector>;
+  readonly siteImage: InputMaybe<FieldSelectorEnum>;
+  readonly siteKeywords: InputMaybe<FieldSelectorEnum>;
+  readonly siteLanguage: InputMaybe<FieldSelectorEnum>;
   readonly siteUrl: InputMaybe<FieldSelectorEnum>;
   readonly title: InputMaybe<FieldSelectorEnum>;
 };
 
 type SiteSiteMetadataFilterInput = {
+  readonly author: InputMaybe<SiteSiteMetadataAuthorFilterInput>;
   readonly description: InputMaybe<StringQueryOperatorInput>;
-  readonly navigation: InputMaybe<SiteSiteMetadataNavigationFilterListInput>;
+  readonly geo: InputMaybe<SiteSiteMetadataGeoFilterInput>;
+  readonly menuLinks: InputMaybe<SiteSiteMetadataMenuLinksFilterListInput>;
+  readonly siteImage: InputMaybe<StringQueryOperatorInput>;
+  readonly siteKeywords: InputMaybe<StringQueryOperatorInput>;
+  readonly siteLanguage: InputMaybe<StringQueryOperatorInput>;
   readonly siteUrl: InputMaybe<StringQueryOperatorInput>;
   readonly title: InputMaybe<StringQueryOperatorInput>;
 };
 
-type SiteSiteMetadataNavigation = {
+type SiteSiteMetadataGeo = {
+  readonly placename: Maybe<Scalars['String']>;
+  readonly postalCode: Maybe<Scalars['String']>;
+  readonly region: Maybe<Scalars['String']>;
+};
+
+type SiteSiteMetadataGeoFieldSelector = {
+  readonly placename: InputMaybe<FieldSelectorEnum>;
+  readonly postalCode: InputMaybe<FieldSelectorEnum>;
+  readonly region: InputMaybe<FieldSelectorEnum>;
+};
+
+type SiteSiteMetadataGeoFilterInput = {
+  readonly placename: InputMaybe<StringQueryOperatorInput>;
+  readonly postalCode: InputMaybe<StringQueryOperatorInput>;
+  readonly region: InputMaybe<StringQueryOperatorInput>;
+};
+
+type SiteSiteMetadataGeoSortInput = {
+  readonly placename: InputMaybe<SortOrderEnum>;
+  readonly postalCode: InputMaybe<SortOrderEnum>;
+  readonly region: InputMaybe<SortOrderEnum>;
+};
+
+type SiteSiteMetadataMenuLinks = {
+  readonly link: Maybe<Scalars['String']>;
   readonly name: Maybe<Scalars['String']>;
-  readonly path: Maybe<Scalars['String']>;
 };
 
-type SiteSiteMetadataNavigationFieldSelector = {
+type SiteSiteMetadataMenuLinksFieldSelector = {
+  readonly link: InputMaybe<FieldSelectorEnum>;
   readonly name: InputMaybe<FieldSelectorEnum>;
-  readonly path: InputMaybe<FieldSelectorEnum>;
 };
 
-type SiteSiteMetadataNavigationFilterInput = {
+type SiteSiteMetadataMenuLinksFilterInput = {
+  readonly link: InputMaybe<StringQueryOperatorInput>;
   readonly name: InputMaybe<StringQueryOperatorInput>;
-  readonly path: InputMaybe<StringQueryOperatorInput>;
 };
 
-type SiteSiteMetadataNavigationFilterListInput = {
-  readonly elemMatch: InputMaybe<SiteSiteMetadataNavigationFilterInput>;
+type SiteSiteMetadataMenuLinksFilterListInput = {
+  readonly elemMatch: InputMaybe<SiteSiteMetadataMenuLinksFilterInput>;
 };
 
-type SiteSiteMetadataNavigationSortInput = {
+type SiteSiteMetadataMenuLinksSortInput = {
+  readonly link: InputMaybe<SortOrderEnum>;
   readonly name: InputMaybe<SortOrderEnum>;
-  readonly path: InputMaybe<SortOrderEnum>;
 };
 
 type SiteSiteMetadataSortInput = {
+  readonly author: InputMaybe<SiteSiteMetadataAuthorSortInput>;
   readonly description: InputMaybe<SortOrderEnum>;
-  readonly navigation: InputMaybe<SiteSiteMetadataNavigationSortInput>;
+  readonly geo: InputMaybe<SiteSiteMetadataGeoSortInput>;
+  readonly menuLinks: InputMaybe<SiteSiteMetadataMenuLinksSortInput>;
+  readonly siteImage: InputMaybe<SortOrderEnum>;
+  readonly siteKeywords: InputMaybe<SortOrderEnum>;
+  readonly siteLanguage: InputMaybe<SortOrderEnum>;
   readonly siteUrl: InputMaybe<SortOrderEnum>;
   readonly title: InputMaybe<SortOrderEnum>;
 };
@@ -2651,7 +2723,7 @@ type IndexPageQuery = { readonly headerImage: { readonly childImageSharp: { read
 type SiteMetadataQueryQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-type SiteMetadataQueryQuery = { readonly site: { readonly siteMetadata: { readonly title: string | null, readonly siteUrl: string | null, readonly navigation: ReadonlyArray<{ readonly name: string | null, readonly path: string | null } | null> | null } | null } | null };
+type SiteMetadataQueryQuery = { readonly site: { readonly siteMetadata: { readonly title: string | null, readonly description: string | null, readonly siteUrl: string | null, readonly siteImage: string | null, readonly siteLanguage: string | null, readonly siteKeywords: ReadonlyArray<string | null> | null, readonly author: { readonly name: string | null, readonly email: string | null, readonly twitter: string | null, readonly linkedin: string | null } | null, readonly menuLinks: ReadonlyArray<{ readonly name: string | null, readonly link: string | null } | null> | null } | null } | null };
 
 type GatsbyNodeCreatePagesQueryVariables = Exact<{ [key: string]: never; }>;
 

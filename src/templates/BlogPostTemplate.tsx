@@ -1,10 +1,10 @@
 // ./src/templates/BlogPostTemplate.tsx
-import { MDXProvider } from "@mdx-js/react"
-import { graphql, PageProps } from "gatsby"
-import { getImage } from "gatsby-plugin-image"
-import React from "react"
-import { components, MainContent } from "../components/mdx-components"
-import { PageLayout } from "../components/PageLayout"
+import { MDXProvider } from '@mdx-js/react'
+import { graphql, PageProps } from 'gatsby'
+import { getImage } from 'gatsby-plugin-image'
+import React from 'react'
+import { components, MainContent } from '../components/mdx-components'
+import { Layout } from '../components/Layout'
 
 const BlogPostTemplate: React.FC<PageProps<Queries.BlogPostQuery>> = ({
   data,
@@ -15,7 +15,7 @@ const BlogPostTemplate: React.FC<PageProps<Queries.BlogPostQuery>> = ({
     : null
 
   return (
-    <PageLayout
+    <Layout
       image={featuredImage}
       title={data.mdx?.frontmatter?.title ?? undefined}
     >
@@ -27,7 +27,7 @@ const BlogPostTemplate: React.FC<PageProps<Queries.BlogPostQuery>> = ({
         </div>
         <MDXProvider components={components}>{children}</MDXProvider>
       </MainContent>
-    </PageLayout>
+    </Layout>
   )
 }
 

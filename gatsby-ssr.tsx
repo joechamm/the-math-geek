@@ -7,6 +7,13 @@
 /**
  * @type {import('gatsby').GatsbySSR['onRenderBody']}
  */
-exports.onRenderBody = ({ setHtmlAttributes }) => {
+
+import * as React from 'react'
+import type { GatsbyBrowser } from 'gatsby'
+import type { GatsbySSR } from 'gatsby'
+
+export const onRenderBody: GatsbySSR['onRenderBody'] = ({
+  setHtmlAttributes,
+}) => {
   setHtmlAttributes({ lang: `en` })
 }

@@ -1,6 +1,6 @@
 // gatsby-node.ts
-import { CreatePagesArgs } from "gatsby"
-import path from "path"
+import { CreatePagesArgs } from 'gatsby'
+import path from 'path'
 
 exports.createPages = async ({
   graphql,
@@ -9,7 +9,7 @@ exports.createPages = async ({
 }: CreatePagesArgs) => {
   const { createPage } = actions
 
-  const BlogPostTemplate = path.resolve("./src/templates/BlogPostTemplate.tsx")
+  const BlogPostTemplate = path.resolve('./src/templates/BlogPostTemplate.tsx')
 
   const result = await graphql<Queries.GatsbyNodeCreatePagesQuery>(`
     query GatsbyNodeCreatePages {
@@ -29,12 +29,12 @@ exports.createPages = async ({
 
   if (result.errors) {
     reporter.panicOnBuild(
-      "There was an error loading your blog posts",
-      result.errors,
+      'There was an error loading your blog posts',
+      result.errors
     )
   }
 
-  result.data?.allMdx.nodes.forEach(node => {
+  result.data?.allMdx.nodes.forEach((node) => {
     createPage({
       path: `/blog/${node.frontmatter?.slug}`,
       component: `${BlogPostTemplate}?__contentFilePath=${node.internal.contentFilePath}`,

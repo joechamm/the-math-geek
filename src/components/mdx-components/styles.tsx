@@ -1,6 +1,6 @@
 // ./src/components/mdx-components/styles.tsx
-import styled from "@emotion/styled"
-import tw from "twin.macro"
+import styled from '@emotion/styled'
+import tw from 'twin.macro'
 
 const H1 = styled.h1`
   ${tw`mb-8 text-3xl font-medium uppercase`};

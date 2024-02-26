@@ -1,8 +1,8 @@
 // ./src/pages/blog.tsx
-import { graphql, Link, PageProps } from "gatsby"
-import { GatsbyImage, getImage } from "gatsby-plugin-image"
-import React from "react"
-import { PageLayout } from "../components/PageLayout"
+import { graphql, Link, PageProps } from 'gatsby'
+import { GatsbyImage, getImage } from 'gatsby-plugin-image'
+import React from 'react'
+import { Layout } from '../components/Layout'
 
 const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
   const headerImage = data.headerImage
@@ -10,7 +10,7 @@ const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
     : null
 
   return (
-    <PageLayout image={headerImage} title="The Math Geek Blog">
+    <Layout image={headerImage} title="The Math Geek Blog">
       <ul className="mx-auto max-w-3xl p-4 sm:p-0">
         {data.allMdx.edges.map(({ node }) => (
           <li key={node.id} className="mb-4 h-72 last-of-type:mb-0">
@@ -42,7 +42,7 @@ const BlogPage: React.FC<PageProps<Queries.BlogPageQuery>> = ({ data }) => {
           </li>
         ))}
       </ul>
-    </PageLayout>
+    </Layout>
   )
 }
 

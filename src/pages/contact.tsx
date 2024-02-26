@@ -1,8 +1,8 @@
 // src/pages/contact.tsx
-import { graphql, HeadFC, PageProps } from "gatsby"
-import * as React from "react"
-import { PageLayout } from "../components/PageLayout"
-import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import { graphql, HeadFC, PageProps } from 'gatsby'
+import * as React from 'react'
+import { Layout } from '../components/Layout'
+import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 
 const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
   data,
@@ -15,7 +15,7 @@ const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
     : null
 
   return (
-    <PageLayout image={contactImage} title="Contact Page">
+    <Layout image={contactImage} title="Contact Page">
       <div className="container mx-auto px-4 lg:px-0">
         <h1 className="mb-8 text-4xl font-bold lg:text-5xl">Contact Me</h1>
         <span className="text-lg">
@@ -36,7 +36,7 @@ const ContactPage: React.FC<PageProps<Queries.ContactPageQuery>> = ({
           )}
         </div>
       </div>
-    </PageLayout>
+    </Layout>
   )
 }
 

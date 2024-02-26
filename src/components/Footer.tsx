@@ -1,14 +1,22 @@
-// src/components/PageFooter.tsx
-import React from "react"
-import { useSiteMetadata } from "../hooks/use-site-metadata"
-import { Link } from "gatsby"
-import { StaticImage } from "gatsby-plugin-image"
+// ./src/components/Footer.tsx
+import React from 'react'
+import { useSiteMetadata } from '../hooks/useSiteMetadata'
+import { Link } from 'gatsby'
+import { StaticImage } from 'gatsby-plugin-image'
 
-export const PageFooter: React.FC = () => {
-  const { title, navigation } = useSiteMetadata()
+export const Footer: React.FC = () => {
+  const {
+    title,
+    description,
+    siteUrl,
+    siteImage,
+    siteLanguage,
+    author,
+    menuLinks,
+  } = useSiteMetadata()
 
   return (
-    <footer className="bg-purple-200">
+    <footer className="bg-blue">
       <div className="container mx-auto flex max-w-5xl flex-col justify-evenly py-12 sm:flex-row">
         <div className="mb-12 sm:mb-0">
           {title && (
@@ -16,9 +24,9 @@ export const PageFooter: React.FC = () => {
               <StaticImage
                 className="inline-block"
                 layout="fixed"
-                height={20}
-                width={20}
-                src="../images/icon.png"
+                height={35}
+                width={35}
+                src="../images/math_geek_icon_cap_feather_book_v1.jpg"
                 alt={title}
               />
               <span className="text-xl font-bold uppercase text-black">
@@ -29,15 +37,15 @@ export const PageFooter: React.FC = () => {
         </div>
         <div className="text-center sm:text-left">
           <ul className="flex flex-col items-center gap-4 sm:flex-row">
-            {navigation?.map(
-              nav =>
-                nav?.path && (
-                  <li key={nav.path}>
-                    <Link className="underline" to={nav.path}>
+            {menuLinks?.map(
+              (nav) =>
+                nav?.link && (
+                  <li key={nav.link}>
+                    <Link className="underline" to={nav.link}>
                       {nav.name}
                     </Link>
                   </li>
-                ),
+                )
             )}
           </ul>
         </div>

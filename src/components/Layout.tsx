@@ -1,22 +1,22 @@
-// src/components/PageLayout.tsx
-import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
-import React from "react"
-import { PageFooter } from "./PageFooter"
-import { PageHeader } from "./PageHeader"
+// ./src/components/Layout.tsx
+import React from 'react'
+import { GatsbyImage, IGatsbyImageData } from 'gatsby-plugin-image'
+import { Header } from './Header'
+import { Footer } from './Footer'
 
-interface PageLayoutProps {
+interface LayoutProps {
   image?: IGatsbyImageData | null
   title?: string
 }
 
-export const PageLayout: React.FC<React.PropsWithChildren<PageLayoutProps>> = ({
+export const Layout: React.FC<React.PropsWithChildren<LayoutProps>> = ({
   children,
   image,
   title,
 }) => {
   return (
     <main className="font-sans font-light">
-      <PageHeader />
+      <Header />
       {image && (
         <div className="relative mb-12 flex h-96 items-center justify-center">
           <GatsbyImage image={image} alt="" className="absolute inset-0" />
@@ -32,7 +32,7 @@ export const PageLayout: React.FC<React.PropsWithChildren<PageLayoutProps>> = ({
         </div>
       )}
       <div className="mx-auto mb-12 max-w-5xl">{children}</div>
-      <PageFooter />
+      <Footer />
     </main>
   )
 }

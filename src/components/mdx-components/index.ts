@@ -1,3 +1,3 @@
 // ./src/components/mdx-components/index.ts
-export * from "./styles"
-export * from "./components/MainContent"
+export * from './styles'
+export * from './components/MainContent'

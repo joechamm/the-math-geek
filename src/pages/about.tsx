@@ -1,8 +1,8 @@
 // src/pages/about.tsx
-import { graphql, HeadFC, PageProps } from "gatsby"
-import * as React from "react"
-import { PageLayout } from "../components/PageLayout"
-import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import { graphql, HeadFC, PageProps } from 'gatsby'
+import * as React from 'react'
+import { Layout } from '../components/Layout'
+import { GatsbyImage, getImage } from 'gatsby-plugin-image'
 
 const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
   const profileImage = data.profileImage
@@ -13,7 +13,7 @@ const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
     : null
 
   return (
-    <PageLayout image={headerImage} title="About Me Page">
+    <Layout image={headerImage} title="About Me Page">
       <div className="container mx-auto px-4 lg:px-0">
         <h1 className="mb-8 text-4xl font-bold lg:text-5xl">About Me</h1>
         <span className="text-lg">
@@ -41,7 +41,7 @@ const AboutPage: React.FC<PageProps<Queries.AboutPageQuery>> = ({ data }) => {
           </div>
         </div>
       </div>
-    </PageLayout>
+    </Layout>
   )
 }
 
@@ -55,7 +55,7 @@ export const query = graphql`
         gatsbyImageData(layout: FULL_WIDTH)
       }
     }
-    headerImage: file(relativePath: { eq: "header.png" }) {
+    headerImage: file(relativePath: { eq: "the_math_geek_chalkbaord.webp" }) {
       childImageSharp {
         gatsbyImageData(layout: FULL_WIDTH)
       }

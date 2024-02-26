@@ -1,6 +1,7 @@
 // src/hooks/use-site-metadata.ts
-import { graphql, useStaticQuery } from "gatsby"
+import { graphql, useStaticQuery } from 'gatsby'
 
+// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 export const useSiteMetadata = () => {
   const data = useStaticQuery<{
     site: { siteMetadata: Queries.SiteSiteMetadata }
@@ -9,10 +10,20 @@ export const useSiteMetadata = () => {
       site {
         siteMetadata {
           title
+          description
           siteUrl
-          navigation {
+          siteImage
+          siteLanguage
+          siteKeywords
+          author {
             name
-            path
+            email
+            twitter
+            linkedin
+          }
+          menuLinks {
+            name
+            link
           }
         }
       }
