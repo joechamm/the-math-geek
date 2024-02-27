@@ -34,10 +34,6 @@ const config: GatsbyConfig = {
         name: 'Contact',
         link: '/contact',
       },
-      {
-        name: 'Blog',
-        link: '/blog',
-      },
     ],
   },
   graphqlTypegen: true,
@@ -74,23 +70,6 @@ const config: GatsbyConfig = {
         path: './src/pages/',
       },
       __key: 'pages',
-    },
-    {
-      resolve: 'gatsby-source-filesystem',
-      options: {
-        name: 'blog',
-        path: './src/content',
-      },
-    },
-    {
-      resolve: 'gatsby-plugin-mdx',
-      options: {
-        extensions: ['.md', '.mdx'],
-        gatsbyRemarkPlugins: [
-          'gatsby-remark-images',
-          'gatsby-remark-copy-linked-files',
-        ],
-      },
     },
   ],
 }
