@@ -27,7 +27,7 @@ const Paragraph = styled.p`
 `
 
 const Blockquote = styled.blockquote`
-  ${tw`pl-4 text-gray-700 border-l-2 border-blue-200`};
+  ${tw`pl-4 text-gray-700 border-l-2 border-light_blue-200`};
 `
 
 const UnorderedList = styled.ul`
