@@ -7,21 +7,6 @@
   "packageManager": "yarn@4.2.2",
   "license": "MIT",
   "type": "module",
-  "devDependencies": {
-    "@eslint/js": "^9.3.0",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8.0.1",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-import": "^2.25.2",
-    "eslint-plugin-n": "^15.0.0 || ^16.0.0 ",
-    "eslint-plugin-promise": "^6.0.0",
-    "husky": "^9.0.11",
-    "lint-staged": "^15.2.5",
-    "prettier": "3.2.5",
-    "typescript": "^5.4.5"
-  },
   "scripts": {
     "postinstall": "husky",
     "test": "echo \"Yarn Test Script\"... Nonexistent at the moment.",
@@ -36,9 +21,29 @@
     "start": "yarn develop",
     "verbose": "gatsby develop --verbose"
   },
+  "devDependencies": {
+    "@eslint/js": "^9.3.0",
+    "@graphql-eslint/eslint-plugin": "^3.20.1",
+    "@tsconfig/node20": "^20.1.4",
+    "@tsconfig/recommended": "^1.0.6",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@typescript-eslint/eslint-plugin": "^7.11.0",
+    "@typescript-eslint/parser": "^7.11.0",
+    "eslint": "^8.0.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.25.2",
+    "eslint-plugin-n": "^15.0.0 || ^16.0.0 ",
+    "eslint-plugin-promise": "^6.0.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.5",
+    "prettier": "3.2.5",
+    "typescript": "^5.4.5"
+  },
   "dependencies": {
-    "gatsby": "^5.13.6", 
-    "gatsby-theme-portfolio-minimal": "^4.6.5",    
+    "gatsby": "^5.13.6",
+    "gatsby-theme-portfolio-minimal": "^4.6.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   }
