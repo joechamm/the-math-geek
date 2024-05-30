@@ -1,37 +1,45 @@
 {
-  "name": "The Math Geek",
+  "name": "the-math-geek",
   "private": true,
-  "description": "A simple starter to get up and developing quickly with Gatsby",
-  "version": "0.0.1",
+  "description": "A blog about math and programming",
+  "version": "0.1.0",
   "author": "Joseph Cunningham <joechamm@outlook.com>",
-  "dependencies": {
-    "gatsby": "^5.13.2",
-    "gatsby-plugin-image": "^3.13.1",
-    "gatsby-plugin-manifest": "^5.13.1",
-    "gatsby-plugin-sharp": "^5.13.1",
-    "gatsby-source-filesystem": "^5.13.1",
-    "gatsby-transformer-sharp": "^5.13.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-  },
+  "packageManager": "yarn@4.2.2",
+  "license": "MIT",
+  "type": "module",
   "devDependencies": {
-    "prettier": "^2.8.8"
+    "@eslint/js": "^9.3.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8.0.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.25.2",
+    "eslint-plugin-n": "^15.0.0 || ^16.0.0 ",
+    "eslint-plugin-promise": "^6.0.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.5",
+    "prettier": "3.2.5",
+    "typescript": "^5.4.5"
   },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "0BSD",
   "scripts": {
+    "postinstall": "husky",
+    "test": "echo \"Yarn Test Script\"... Nonexistent at the moment.",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write . --ignore-path .gitignore",
+    "prepare": "husky",
     "build": "gatsby build",
     "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,css}\"",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "serve": "gatsby serve",
+    "start": "yarn develop",
+    "verbose": "gatsby develop --verbose"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/joechamm/the_math_geek_gatsby"
+  "dependencies": {
+    "gatsby": "^5.13.6", 
+    "gatsby-theme-portfolio-minimal": "^4.6.5",    
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }
