@@ -1,0 +1,29 @@
+{
+  "intro": "Welcome to",
+  "heroPhoto": {
+    "src": "../../images/math_geek_hero_044.png",
+    "alt": "The Math Geek"
+  },
+  "image": {
+    "src": "../../images/math_geek_icon_015.png",
+    "alt": "The Math Geek Logo",
+    "objectFit": ""
+  },
+  "title": "The Math Geek",
+  "subtitle": {
+    "prefix": "You don't have to be a Math Geek",
+    "highlight": "",
+    "suffix": " like me. I'll get you where you need to be!"
+  },
+  "description": "I'm a math tutor and software developer who is passionate about helping students understand and enjoy math. I have a Bachelor's degree in Mathematics from UT Austin, and have been tutoring math for over 13 years. I am patient, knowledgeable, and dedicated to helping students achieve their goals.",
+  "socialProfiles": {
+    "from": ["youtube", "twitter", "linkedin", "mail"],
+    "showIcons": true
+  },
+  "calendly": {
+    "label": "",
+    "username": "",
+    "colorText": "",
+    "colorButton": ""
+  }
+}

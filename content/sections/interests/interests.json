@@ -1,0 +1,37 @@
+{
+  "interests": [
+    {
+      "label": "Stable Diffusion",
+      "image": {
+        "src": "../../images/math_geek_hero_049.webp",
+        "alt": "Stable Diffusion"
+      }
+    },
+    {
+      "label": "Computer Graphics",
+      "image": {
+        "src": "../../images/math_geek_hero_019.png",
+        "alt": "Computer Graphics"
+      }
+    },
+    {
+      "label": "Game Development",
+      "image": {
+        "src": "../../images/math_geek_hero_040.png",
+        "alt": "Game Development"
+      }
+    },
+    {
+      "label": "Linear Algebra",
+      "image": {
+        "src": "../../images/math_geek_hero_020.png",
+        "alt": "Linear Algebra"
+      }
+    }
+  ],
+  "button": {
+    "visible": true,
+    "label": "Interested in more?",
+    "initiallyShownInterests": 5
+  }
+}

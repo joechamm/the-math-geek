@@ -5,8 +5,15 @@
     "moduleResolution": "node",
     "target": "ESNext",
     "lib": ["dom","ESNext"],
-    "jsx": "react",
+    "jsx": "react-jsx",
     "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true
   },
-  "include": ["./src/**/*"]
+  "include": ["./src/**/*","./gatsby-node.ts","./gatsby-config.ts","./gatsby-ssr.tsx","./gatsby-browser.tsx"]
 }
