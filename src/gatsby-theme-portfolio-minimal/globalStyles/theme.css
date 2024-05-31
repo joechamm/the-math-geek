@@ -1,0 +1,41 @@
+body[data-theme='lightTheme'] {
+  --primary-color: #022e4f;
+  --secondary-color: #2d72b1;
+  --tertiary-color: #4499d2;
+  --text-color: #000;
+  --subtext-color: #5807080;
+  --background-color: #fff;
+  --card-background-color: #ffffff;
+  --scroll-bar-color: rgba(8, 48, 72, 0.5);
+  --box-shadow-color: rgba(8, 48, 72, 0.16);
+  --box-shadow-hover-color: rgba(8, 48, 72, 0.32);
+  --base-font: 'Montserrat Variable', sans-serif;
+  --code-block-bg: #151f28;
+  --code-block-var: #ff39a7;
+  --code-block-num: #fed703;
+  --code-block-fun: #c653ff;
+  --code-block-keyword: #2bdcff;
+  --code-block-comment: #8292a2;
+  --code-block-tkimp: #fd971f;
+}
+
+body[data-theme='darkTheme'] {
+  --primary-color: #4499d2;
+  --secondary-color: #2d72b1;
+  --tertiary-color: #022e4f;
+  --text-color: hsl(204, 61%, 85%);
+  --subtext-color: #aaaaaa;
+  --background-color: #022e4f;
+  --card-background-color: #1c1c1c;
+  --scroll-bar-color: rgba(255, 255, 255, 0.5);
+  --box-shadow-color: rgba(0, 0, 0, 0.16);
+  --box-shadow-hover-color: rgba(0, 0, 0, 0.32);
+  --base-font: 'Montserrat Variable', sans-serif;
+  --code-block-bg: #151f28;
+  --code-block-var: #ff39a7;
+  --code-block-num: #fed703;
+  --code-block-fun: #c653ff;
+  --code-block-keyword: #2bdcff;
+  --code-block-comment: #8292a2;
+  --code-block-tkimp: #fd971f;
+}

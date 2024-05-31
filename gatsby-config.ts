@@ -18,7 +18,27 @@ const config: GatsbyConfig = {
   },
   graphqlTypegen: true,
   plugins: [
-    "gatsby-theme-portfolio-minimal"
+    {
+      resolve: "gatsby-theme-portfolio-minimal",
+      options: {
+        siteUrl: "http://localhost:8000",
+        manifestSettings: {
+          favicon: "./content/images/math_geek_icon_015.png",
+          siteName: "The Math Geek",
+          shortName: "Math Geek",
+          startUrl: "/",
+          backgroundColor: "#eff5fb",
+          themeColor: "#4499d2",
+          display: "minimal-ui"
+        },
+        contentDirectory: "./content",
+        blogSettings: {
+          entityName: "Article",
+          path: "/blog",
+          usePathPrefixForArticles: false
+        }
+      }
+    }
   ]
 }
 

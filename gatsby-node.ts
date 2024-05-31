@@ -9,6 +9,6 @@
  */
 import type { GatsbyNode } from "gatsby";
 
-export const onPostBuild: GatsbyNode["onPostBuild"] = ({ reporter }) {
+export const onPostBuild: GatsbyNode["onPostBuild"] = ({ reporter }) => {
   reporter.info("Your Gatsby site has been built!");
 };
