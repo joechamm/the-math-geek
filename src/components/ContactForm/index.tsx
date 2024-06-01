@@ -1,15 +1,21 @@
 import * as React from "react"
 import * as styles from "./styles.module.css"
-import { useForm } from "react-hook-form"
-import { label } from './styles.module.css';
-import { LegalSection } from 'gatsby-theme-portfolio-minimal';
+import { useForm, SubmitHandler } from "react-hook-form"
 
-interface ContactFormProps {
-  firstname: string
-  lastname: string
+export interface ContactFormProps {
+  name: {
+    first: string
+    last: string
+  }
   email: string
   phone: string
   message: string
+}
+
+let renderCount = 0;
+
+let apiResponse = {
+  message: "(no response yet)"
 }
 
 export const ContactForm: React.FC = () => {
@@ -17,32 +23,73 @@ export const ContactForm: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormProps>()
-  const onSubmit = (data: ContactFormProps) => {
-    fetch(`/api/form`, {
+  } = useForm<ContactFormProps>({
+    defaultValues: {
+      name: {
+        first: "",
+        last: "",
+      },
+      email: "",
+      phone: "",
+      message: "",
+    }
+  })
+
+  // const onSubmit: SubmitHandler<ContactFormProps> = (data: ContactFormProps) => {
+  //   console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
+
+  //   fetch(`/api/form`, {
+  //     method: "POST",
+  //     body: JSON.stringify(data),
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   })
+  //     .then(res => res.json())
+  //     .then(body => {
+  //       console.log(`response from API:`, body)
+  //     })
+  // }
+
+  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps) => {
+    console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
+
+    const response = await fetch(`/api/form`, {
       method: "POST",
       body: JSON.stringify(data),
       headers: {
         "Content-Type": "application/json",
       },
     })
-      .then(res => res.json())
-      .then(body => {
-        console.log(`response from API:`, body)
-      })
+
+    const body = await response.json()
+
+    console.log(`response from API:`, body)
+
+    if (response.ok) {
+      console.log(`Success!`);
+      apiResponse = body;
+    } else {
+      console.error(`Error: ${response.status} - ${response.statusText}`);
+      apiResponse = { message: `Error: ${response.status} - ${response.statusText}` };
+    }
   }
 
-  console.log({ errors })
-  console.log(`typedClasses: `, JSON.stringify(styles, null, 2))
+  //console.log({ errors })
+  //console.log(`typedClasses: `, JSON.stringify(styles, null, 2))
+
+  renderCount++;
 
   return (
     <div className={styles.container}>
+      <div>Render count: {renderCount}</div>
+      <div>API response: {apiResponse.message}</div>
       <form
         className={styles.form}
         name="contact"        
         onSubmit={handleSubmit(onSubmit)}
         method="POST"
-        action="/form"
+        action="/api/form"
       >
         <input type="hidden" name="form-name" value="contact" />
         <section role="region" aria-labelledby="contact-form-header">
@@ -60,14 +107,15 @@ export const ContactForm: React.FC = () => {
                   className={styles.textInput}
                   id="fname"
                   type="text"
-                  aria-invalid={errors.firstname ? "true" : "false"}
+                  autoComplete="off"
+                  aria-invalid={errors.name?.first ? "true" : "false"}
                   placeholder="First Name..."
-                  {...register("firstname", { required: true, maxLength: 80 })}
+                  {...register("name.first", { required: true, maxLength: 80 })}
                 />
-                {errors.firstname && errors.firstname.type === "required" && (
+                {errors.name && errors.name.first && errors.name.first.type === "required" && (
                   <span role="alert">This is required</span>
                 )}
-                {errors.firstname && errors.firstname.type === "maxLength" && (
+                {errors.name && errors.name.first && errors.name.first.type === "maxLength" && (
                   <span role="alert">Max length exceeded</span>
                 )}
               </div>
@@ -81,14 +129,15 @@ export const ContactForm: React.FC = () => {
                   className={styles.textInput}
                   id="lname"
                   type="text"
-                  aria-invalid={errors.lastname ? "true" : "false"}
+                  autoComplete="off"
+                  aria-invalid={errors.name?.last ? "true" : "false"}
                   placeholder="Last Name..."
-                  {...register("lastname", { required: true, maxLength: 80 })}
+                  {...register("name.last", { required: true, maxLength: 80 })}
                 />
-                {errors.lastname && errors.lastname.type === "required" && (
+                {errors.name && errors.name.last && errors.name.last.type === "required" && (
                   <span role="alert">This is required</span>
                 )}
-                {errors.lastname && errors.lastname.type === "maxLength" && (
+                {errors.name && errors.name.last && errors.name.last.type === "maxLength" && (
                   <span role="alert">Max length exceeded</span>
                 )}
               </div>
@@ -105,6 +154,7 @@ export const ContactForm: React.FC = () => {
                   className={styles.emailInput}
                   id="email"
                   type="email"
+                  autoComplete="off"
                   placeholder="(required)"
                   aria-invalid={errors.email ? "true" : "false"}
                   {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
@@ -127,6 +177,7 @@ export const ContactForm: React.FC = () => {
                   id="phone"
                   type="tel"
                   placeholder="(optional)"
+                  autoComplete="off"
                   aria-invalid={errors.phone ? "true" : "false"}
                   {...register("phone", {
                     required: false, })}
@@ -148,6 +199,7 @@ export const ContactForm: React.FC = () => {
             id="message"
             aria-invalid={errors.message ? "true" : "false"}
             placeholder="Your message here..."
+            autoComplete="off"
             rows={5}
             {...register("message", {
               required: false, })}
