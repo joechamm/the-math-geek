@@ -39,12 +39,10 @@ export const ContactForm: React.FC = () => {
     <div className={styles.container}>
       <form
         className={styles.form}
-        name="contact"
-        data-netlify="true"
-        data-netflify-honeypot="bot-field"
+        name="contact"        
         onSubmit={handleSubmit(onSubmit)}
         method="POST"
-        action="https://getform.io/f/lakmngla"
+        action="/form"
       >
         <input type="hidden" name="form-name" value="contact" />
         <section role="region" aria-labelledby="contact-form-header">

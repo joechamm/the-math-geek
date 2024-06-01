@@ -21,8 +21,8 @@
   "siteConfiguration": {
     "logo": {
       "text": "The Math Geek",
-      "image": "./images/logo_v10.svg",
-      "imageDark": "./images/logo_v11.svg"
+      "image": "./images/logo_v10.png",
+      "imageDark": "./images/logo_v11.png"
     },
     "navigation": {
       "header": [

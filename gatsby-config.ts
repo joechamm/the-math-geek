@@ -38,7 +38,8 @@ const config: GatsbyConfig = {
           usePathPrefixForArticles: false
         }
       }
-    }
+    },
+    "gatsby-plugin-vanilla-extract"
   ]
 }
 

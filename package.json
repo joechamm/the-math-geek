@@ -15,7 +15,7 @@
     "develop": "gatsby develop",
     "clean": "gatsby clean",
     "serve": "gatsby serve",
-    "start": "yarn develop",
+    "start": "yarn run develop",
     "verbose": "gatsby develop --verbose"
   },
   "dependencies": {
