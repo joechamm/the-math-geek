@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as styles from "./styles.module.css"
 import { useForm, SubmitHandler } from "react-hook-form"
+import { navigate } from "gatsby"
 
 export interface ContactFormProps {
   name: {
@@ -69,9 +70,11 @@ export const ContactForm: React.FC = () => {
     if (response.ok) {
       console.log(`Success!`);
       apiResponse = body;
+      navigate("/success");
     } else {
       console.error(`Error: ${response.status} - ${response.statusText}`);
       apiResponse = { message: `Error: ${response.status} - ${response.statusText}` };
+      navigate("/error");
     }
   }
 
