@@ -1,11 +1,22 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from "gatsby";
 import { ContactFormProps } from "../components/ContactForm";
 
-export default function handler(
+export default async function handler(
   req: GatsbyFunctionRequest<ContactFormProps>,
   res: GatsbyFunctionResponse
 ) {
 //  console.log(`Received a submission: ${JSON.stringify(req.body)}`);
+
+  const alternativeEndpoint: string = "http://127.0.0.1:5000/contact";
+  const alternativeResponse = await fetch(alternativeEndpoint, {
+    method: "POST",
+    body: JSON.stringify(req.body),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  
+  console.log(`Received alternative response: ${JSON.stringify(alternativeResponse)}`);
 
   const contactEmail: string = req.body.email;
   const contactFirstName: string = req.body.name.first;
