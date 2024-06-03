@@ -56,42 +56,31 @@ export const ContactForm: React.FC = () => {
   //     })
   // }
 
-  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps) => {
+  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-
-    // const response = await fetch(`/api/form`, {
-    //   method: "POST",
-    //   body: JSON.stringify(data),
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //   },
-    // })
-
-    const response = await fetch(apiEndpoint, {
-      method: "POST",
-      body: JSON.stringify(data),
-      headers: {
-        "Content-Type": "application/json",
-      },    
-    })
-
-    const body = await response.json()
-
-    console.log(`response from API:`, body)
-
-    if (response.ok) {
-      console.log(`Success!`);
-      apiResponse = body;
-      navigate("/success");
-    } else {
-      console.error(`Error: ${response.status} - ${response.statusText}`);
-      apiResponse = { message: `Error: ${response.status} - ${response.statusText}` };
+    event?.preventDefault();
+    const form = event?.target;
+    try {
+      await fetch('http://127.0.0.1:5000/contact', {
+        method: 'POST',
+        body: JSON.stringify(data),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+      .then(res => res.text())
+      .then(body => {
+        console.log(`response from API:`, body);
+        apiResponse.message = body;
+//        navigate("/success");
+        navigate(form.getAttribute("action"));
+      });
+    } catch (error) {
+      console.error(`Error: ${error}`);
+      apiResponse = { message: `Error: ${error}` };
       navigate("/error");
-    }
+    }   
   }
-
-  //console.log({ errors })
-  //console.log(`typedClasses: `, JSON.stringify(styles, null, 2))
 
   renderCount++;
 
@@ -101,10 +90,10 @@ export const ContactForm: React.FC = () => {
       <div>API response: {apiResponse.message}</div>
       <form
         className={styles.form}
-        name="contact"        
+        name="Contact Form"        
         onSubmit={handleSubmit(onSubmit)}
         method="POST"
-        action="/api/form"
+        action="/success/"
       >
         <input type="hidden" name="form-name" value="contact" />
         <section role="region" aria-labelledby="contact-form-header">
@@ -236,6 +225,7 @@ export const ContactForm: React.FC = () => {
         </section>
         <section role="region" aria-labelledby="submit">
           <input className={styles.submitButton} type="submit" />
+          
         </section>
       </form>
     </div>
