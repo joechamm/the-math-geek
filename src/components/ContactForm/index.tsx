@@ -10,6 +10,7 @@ export interface ContactFormProps {
   }
   email: string
   phone: string
+  subject: string
   message: string
 }
 
@@ -18,6 +19,8 @@ let renderCount = 0;
 let apiResponse = {
   message: "(no response yet)"
 }
+
+const apiEndpoint = "http://127.0.0.1:5000/contact";
 
 export const ContactForm: React.FC = () => {
   const {
@@ -32,6 +35,7 @@ export const ContactForm: React.FC = () => {
       },
       email: "",
       phone: "",
+      subject: "",
       message: "",
     }
   })
@@ -55,12 +59,20 @@ export const ContactForm: React.FC = () => {
   const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps) => {
     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
 
-    const response = await fetch(`/api/form`, {
+    // const response = await fetch(`/api/form`, {
+    //   method: "POST",
+    //   body: JSON.stringify(data),
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    // })
+
+    const response = await fetch(apiEndpoint, {
       method: "POST",
       body: JSON.stringify(data),
       headers: {
         "Content-Type": "application/json",
-      },
+      },    
     })
 
     const body = await response.json()
@@ -194,6 +206,19 @@ export const ContactForm: React.FC = () => {
               </div>
             </div>
           </fieldset>
+        </section>
+        <section role="region" aria-labelledby="subject">
+          <label htmlFor="subject">Subject</label>
+          <input
+            className={styles.textInput}
+            id="subject"
+            type="text"
+            autoComplete="off"
+            aria-invalid={errors.subject ? "true" : "false"}
+            placeholder="Subject..."
+            {...register("subject", {
+              required: false, })}
+          />
         </section>
         <section role="region" aria-labelledby="message">
           <label htmlFor="message">Send Me A Message</label>
