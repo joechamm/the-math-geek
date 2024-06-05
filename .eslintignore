@@ -1,5 +1,0 @@
-# .eslintignore
-
-# Ignore dotfiles and node_modules
-**/.*
-node_modules
