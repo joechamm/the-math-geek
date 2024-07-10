@@ -1,1 +1,1 @@
-module.exports = require("./.cache/typegen/graphql.config.json")
+export { default } from "./.cache/typegen/graphql.config.json";

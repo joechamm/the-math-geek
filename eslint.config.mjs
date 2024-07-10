@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
 import { FlatCompat } from "@eslint/eslintrc";
 import eslintConfigPrettier from "eslint-config-prettier";
-const __filename = fileURLToPath(import.meta.url);
+import eslintPluginReact from 'eslint-plugin-react';
+import eslintPluginReactHooks from 'eslint-plugin-react-hooks';
+import meta from "./package.json";
+const __filename = fileURLToPath(meta.url);
 const __dirname = path.dirname(__filename);
 
 
@@ -19,6 +22,8 @@ const compat = new FlatCompat({
 export default [
     js.configs.recommended,
     eslintConfigPrettier,
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
     {
         rules: {
             eqeqeq: "error",
@@ -29,10 +34,15 @@ export default [
     },
     {
         languageOptions: {
-            ecmaVersion: 6,
+            ecmaVersion: "latest",
             sourceType: "module",
+            ecmaFeatures: {
+                jsx: true,
+            },
         },
     },
+    eslintPluginReact.configs.recommended,
+    eslintPluginReactHooks.configs.recommended,
     {
     ignores: ["**/.*", "**/node_modules"],
 }, ...compat.extends("eslint:recommended", "plugin:@typescript-eslint/recommended").map(config => ({
