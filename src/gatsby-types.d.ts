@@ -3050,6 +3050,7 @@ type Query = {
   readonly allImageSharp: ImageSharpConnection;
   readonly allInterestsJson: InterestsJsonConnection;
   readonly allMarkdownRemark: MarkdownRemarkConnection;
+  readonly allMongodbTestStudents: mongodbTestStudentsConnection;
   readonly allProjectsJson: ProjectsJsonConnection;
   readonly allSite: SiteConnection;
   readonly allSiteBuildMetadata: SiteBuildMetadataConnection;
@@ -3066,6 +3067,7 @@ type Query = {
   readonly imageSharp: Maybe<ImageSharp>;
   readonly interestsJson: Maybe<InterestsJson>;
   readonly markdownRemark: Maybe<MarkdownRemark>;
+  readonly mongodbTestStudents: Maybe<mongodbTestStudents>;
   readonly projectsJson: Maybe<ProjectsJson>;
   readonly site: Maybe<Site>;
   readonly siteBuildMetadata: Maybe<SiteBuildMetadata>;
@@ -3152,6 +3154,14 @@ type Query_allMarkdownRemarkArgs = {
   limit: InputMaybe<Scalars['Int']>;
   skip: InputMaybe<Scalars['Int']>;
   sort: InputMaybe<ReadonlyArray<InputMaybe<MarkdownRemarkSortInput>>>;
+};
+
+
+type Query_allMongodbTestStudentsArgs = {
+  filter: InputMaybe<mongodbTestStudentsFilterInput>;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+  sort: InputMaybe<ReadonlyArray<InputMaybe<mongodbTestStudentsSortInput>>>;
 };
 
 
@@ -3412,6 +3422,21 @@ type Query_markdownRemarkArgs = {
   tableOfContents: InputMaybe<StringQueryOperatorInput>;
   timeToRead: InputMaybe<IntQueryOperatorInput>;
   wordCount: InputMaybe<MarkdownWordCountFilterInput>;
+};
+
+
+type Query_mongodbTestStudentsArgs = {
+  _xv: InputMaybe<IntQueryOperatorInput>;
+  children: InputMaybe<NodeFilterListInput>;
+  email: InputMaybe<StringQueryOperatorInput>;
+  id: InputMaybe<StringQueryOperatorInput>;
+  internal: InputMaybe<InternalFilterInput>;
+  message: InputMaybe<StringQueryOperatorInput>;
+  mongodb_id: InputMaybe<StringQueryOperatorInput>;
+  name: InputMaybe<mongodbTestStudentsNameFilterInput>;
+  parent: InputMaybe<NodeFilterInput>;
+  phone: InputMaybe<StringQueryOperatorInput>;
+  subject: InputMaybe<StringQueryOperatorInput>;
 };
 
 
@@ -4515,6 +4540,168 @@ type TransformOptions = {
 
 type WebPOptions = {
   readonly quality: InputMaybe<Scalars['Int']>;
+};
+
+type mongodbTestStudents = Node & {
+  readonly _xv: Maybe<Scalars['Int']>;
+  readonly children: ReadonlyArray<Node>;
+  readonly email: Maybe<Scalars['String']>;
+  readonly id: Scalars['ID'];
+  readonly internal: Internal;
+  readonly message: Maybe<Scalars['String']>;
+  readonly mongodb_id: Maybe<Scalars['String']>;
+  readonly name: Maybe<mongodbTestStudentsName>;
+  readonly parent: Maybe<Node>;
+  readonly phone: Maybe<Scalars['String']>;
+  readonly subject: Maybe<Scalars['String']>;
+};
+
+type mongodbTestStudentsConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<mongodbTestStudentsEdge>;
+  readonly group: ReadonlyArray<mongodbTestStudentsGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<mongodbTestStudents>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type mongodbTestStudentsConnection_distinctArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsConnection_groupArgs = {
+  field: mongodbTestStudentsFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type mongodbTestStudentsConnection_maxArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsConnection_minArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsConnection_sumArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+type mongodbTestStudentsEdge = {
+  readonly next: Maybe<mongodbTestStudents>;
+  readonly node: mongodbTestStudents;
+  readonly previous: Maybe<mongodbTestStudents>;
+};
+
+type mongodbTestStudentsFieldSelector = {
+  readonly _xv: InputMaybe<FieldSelectorEnum>;
+  readonly children: InputMaybe<NodeFieldSelector>;
+  readonly email: InputMaybe<FieldSelectorEnum>;
+  readonly id: InputMaybe<FieldSelectorEnum>;
+  readonly internal: InputMaybe<InternalFieldSelector>;
+  readonly message: InputMaybe<FieldSelectorEnum>;
+  readonly mongodb_id: InputMaybe<FieldSelectorEnum>;
+  readonly name: InputMaybe<mongodbTestStudentsNameFieldSelector>;
+  readonly parent: InputMaybe<NodeFieldSelector>;
+  readonly phone: InputMaybe<FieldSelectorEnum>;
+  readonly subject: InputMaybe<FieldSelectorEnum>;
+};
+
+type mongodbTestStudentsFilterInput = {
+  readonly _xv: InputMaybe<IntQueryOperatorInput>;
+  readonly children: InputMaybe<NodeFilterListInput>;
+  readonly email: InputMaybe<StringQueryOperatorInput>;
+  readonly id: InputMaybe<StringQueryOperatorInput>;
+  readonly internal: InputMaybe<InternalFilterInput>;
+  readonly message: InputMaybe<StringQueryOperatorInput>;
+  readonly mongodb_id: InputMaybe<StringQueryOperatorInput>;
+  readonly name: InputMaybe<mongodbTestStudentsNameFilterInput>;
+  readonly parent: InputMaybe<NodeFilterInput>;
+  readonly phone: InputMaybe<StringQueryOperatorInput>;
+  readonly subject: InputMaybe<StringQueryOperatorInput>;
+};
+
+type mongodbTestStudentsGroupConnection = {
+  readonly distinct: ReadonlyArray<Scalars['String']>;
+  readonly edges: ReadonlyArray<mongodbTestStudentsEdge>;
+  readonly field: Scalars['String'];
+  readonly fieldValue: Maybe<Scalars['String']>;
+  readonly group: ReadonlyArray<mongodbTestStudentsGroupConnection>;
+  readonly max: Maybe<Scalars['Float']>;
+  readonly min: Maybe<Scalars['Float']>;
+  readonly nodes: ReadonlyArray<mongodbTestStudents>;
+  readonly pageInfo: PageInfo;
+  readonly sum: Maybe<Scalars['Float']>;
+  readonly totalCount: Scalars['Int'];
+};
+
+
+type mongodbTestStudentsGroupConnection_distinctArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsGroupConnection_groupArgs = {
+  field: mongodbTestStudentsFieldSelector;
+  limit: InputMaybe<Scalars['Int']>;
+  skip: InputMaybe<Scalars['Int']>;
+};
+
+
+type mongodbTestStudentsGroupConnection_maxArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsGroupConnection_minArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+
+type mongodbTestStudentsGroupConnection_sumArgs = {
+  field: mongodbTestStudentsFieldSelector;
+};
+
+type mongodbTestStudentsName = {
+  readonly first: Maybe<Scalars['String']>;
+  readonly last: Maybe<Scalars['String']>;
+};
+
+type mongodbTestStudentsNameFieldSelector = {
+  readonly first: InputMaybe<FieldSelectorEnum>;
+  readonly last: InputMaybe<FieldSelectorEnum>;
+};
+
+type mongodbTestStudentsNameFilterInput = {
+  readonly first: InputMaybe<StringQueryOperatorInput>;
+  readonly last: InputMaybe<StringQueryOperatorInput>;
+};
+
+type mongodbTestStudentsNameSortInput = {
+  readonly first: InputMaybe<SortOrderEnum>;
+  readonly last: InputMaybe<SortOrderEnum>;
+};
+
+type mongodbTestStudentsSortInput = {
+  readonly _xv: InputMaybe<SortOrderEnum>;
+  readonly children: InputMaybe<NodeSortInput>;
+  readonly email: InputMaybe<SortOrderEnum>;
+  readonly id: InputMaybe<SortOrderEnum>;
+  readonly internal: InputMaybe<InternalSortInput>;
+  readonly message: InputMaybe<SortOrderEnum>;
+  readonly mongodb_id: InputMaybe<SortOrderEnum>;
+  readonly name: InputMaybe<mongodbTestStudentsNameSortInput>;
+  readonly parent: InputMaybe<NodeSortInput>;
+  readonly phone: InputMaybe<SortOrderEnum>;
+  readonly subject: InputMaybe<SortOrderEnum>;
 };
 
 type GatsbyImageSharpFixedFragment = { readonly base64: string | null, readonly width: number, readonly height: number, readonly src: string, readonly srcSet: string };

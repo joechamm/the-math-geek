@@ -39,6 +39,17 @@ const config: GatsbyConfig = {
         }
       }
     },
+    {
+      resolve: "gatsby-source-mongodb",
+      options: {
+        dbName: "test",
+        collection: "students",
+        server: {
+          address: "localhost",
+          port: 27017
+        },
+      }
+    },
     "gatsby-plugin-vanilla-extract"
   ]
 }
