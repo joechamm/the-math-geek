@@ -2,6 +2,7 @@ import * as React from "react";
 import * as styles from "./styles.module.css"
 import { useForm, SubmitHandler } from "react-hook-form"
 import { navigate } from "gatsby"
+import validator from "validator";
 
 export interface ContactFormProps {
   name: {
@@ -14,31 +15,39 @@ export interface ContactFormProps {
   message: string
 }
 
+const subjects = [
+ 'Algebra', 
+  'Geometry', 
+  'Trigonometry',
+  'Calculus', 
+  'Pre-Calculus', 
+  'Probability & Statistics', 
+  'Physics', 
+  'SAT/ACT', 
+  'Differential Equations', 
+  'Discrete Math', 
+  'Number Theory', 
+  'Linear Algebra', 
+  'Real Analysis', 
+  'Complex Analysis', 
+  'Abstract Algebra', 
+  'Other'
+];
+
 let renderCount = 0;
 
 let apiResponse = {
   message: "(no response yet)"
 }
 
-const apiEndpoint = "http://127.0.0.1:5000/contact";
+const apiEndpoint = "http://127.0.0.1:5000/contacts";
 
 export const ContactForm: React.FC = () => {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormProps>({
-    defaultValues: {
-      name: {
-        first: "",
-        last: "",
-      },
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    }
-  })
+  } = useForm<ContactFormProps>();
 
   // const onSubmit: SubmitHandler<ContactFormProps> = (data: ContactFormProps) => {
   //   console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
@@ -56,30 +65,37 @@ export const ContactForm: React.FC = () => {
   //     })
   // }
 
+//   const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
+//     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
+//     event?.preventDefault();
+//     const form = event?.target;
+//     try {
+//       await fetch('http://127.0.0.1:5000/contacts', {
+//         method: 'POST',
+//         body: JSON.stringify(data),
+//         headers: {
+//           'Content-Type': 'application/json',
+//         },
+//       })
+//       .then(res => res.text())
+//       .then(body => {
+//         console.log(`response from API:`, body);
+//         apiResponse.message = body;
+// //        navigate("/success");
+//         navigate(form.getAttribute("action"));
+//       });
+//     } catch (error) {
+//       console.error(`Error: ${error}`);
+//       apiResponse = { message: `Error: ${error}` };
+//       navigate("/error");
+//     }   
+//   }
+
   const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
     event?.preventDefault();
     const form = event?.target;
-    try {
-      await fetch('http://127.0.0.1:5000/contact', {
-        method: 'POST',
-        body: JSON.stringify(data),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
-      .then(res => res.text())
-      .then(body => {
-        console.log(`response from API:`, body);
-        apiResponse.message = body;
-//        navigate("/success");
-        navigate(form.getAttribute("action"));
-      });
-    } catch (error) {
-      console.error(`Error: ${error}`);
-      apiResponse = { message: `Error: ${error}` };
-      navigate("/error");
-    }   
+    
   }
 
   renderCount++;
@@ -92,8 +108,8 @@ export const ContactForm: React.FC = () => {
         className={styles.form}
         name="Contact Form"        
         onSubmit={handleSubmit(onSubmit)}
-        method="POST"
-        action="/success/"
+        // method="POST"
+        // action="/success/"
       >
         <input type="hidden" name="form-name" value="contact" />
         <section role="region" aria-labelledby="contact-form-header">
@@ -104,12 +120,12 @@ export const ContactForm: React.FC = () => {
             <legend>Name</legend>
             <div className={styles.formRow}>
               <div className={styles.formCol25}>
-                <label htmlFor="fname">First Name:</label>
+                <label htmlFor="firstname">First Name:</label>
               </div>
               <div className={styles.formCol75}>
                 <input
                   className={styles.textInput}
-                  id="fname"
+                  id="firstname"
                   type="text"
                   autoComplete="off"
                   aria-invalid={errors.name?.first ? "true" : "false"}
@@ -126,12 +142,12 @@ export const ContactForm: React.FC = () => {
             </div>
             <div className={styles.formRow}>
               <div className={styles.formCol25}>
-                <label htmlFor="lname">Last Name:</label>
+                <label htmlFor="lastname">Last Name:</label>
               </div>
               <div className={styles.formCol75}>
                 <input
                   className={styles.textInput}
-                  id="lname"
+                  id="lastname"
                   type="text"
                   autoComplete="off"
                   aria-invalid={errors.name?.last ? "true" : "false"}
@@ -198,7 +214,20 @@ export const ContactForm: React.FC = () => {
         </section>
         <section role="region" aria-labelledby="subject">
           <label htmlFor="subject">Subject</label>
-          <input
+          <select
+            className={styles.selectInput}
+            id="subject"
+            aria-invalid={errors.subject ? "true" : "false"}
+            {...register("subject", {
+              required: false, })}
+          >
+            {subjects.map((subject) => (
+              <option key={subject} value={subject}>
+                {subject}
+              </option>
+            ))}
+          </select>
+          {/* <input
             className={styles.textInput}
             id="subject"
             type="text"
@@ -207,7 +236,7 @@ export const ContactForm: React.FC = () => {
             placeholder="Subject..."
             {...register("subject", {
               required: false, })}
-          />
+          /> */}
         </section>
         <section role="region" aria-labelledby="message">
           <label htmlFor="message">Send Me A Message</label>

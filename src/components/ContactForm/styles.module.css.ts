@@ -89,6 +89,18 @@ export const textInput = style({
     width: '95%',
 });
 
+export const selectInput = style({
+    width: '100%',
+    padding: '12px',
+    border: `1px solid ${vars.color.background}`,
+    borderRadius: '4px',
+    boxSizing: 'border-box',
+    resize: 'vertical',
+    marginTop: '6px',
+    marginBottom: '16px',
+    color: vars.color.text,
+});
+
 export const emailInput = style({
     padding: '12px',
     border: `1px solid ${vars.color.background}`,
