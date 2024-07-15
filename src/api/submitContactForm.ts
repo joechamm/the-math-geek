@@ -59,6 +59,7 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
     const mailOptions = {
       from: 'joechamm@gmail.com',
       to: email,
+      cc: 'joechamm@gmail.com',
       subject: 'Thank you for contacting The Math Geek!',
       text: `Hi ${firstName},\n\nThank you for contacting The Math Geek. We have received your message and will respond as soon as possible.\n\nBest,\nJoseph Cunningham\nThe Math Geek`
     };

@@ -1,0 +1,3 @@
+# Implementation notes
+contacts are stored in MongoAtlas database
+emails are sent via nodemailer through joechamm@gmail.com right now
