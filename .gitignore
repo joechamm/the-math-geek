@@ -162,3 +162,6 @@ public
 
 # Husky
 .husky
+
+# Environment variables
+.env.*
