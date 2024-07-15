@@ -1,14 +1,13 @@
 import * as React from "react";
+import { useState } from "react";
 import * as styles from "./styles.module.css"
 import { useForm, SubmitHandler } from "react-hook-form"
 import { navigate } from "gatsby"
 import validator from "validator";
 
 export interface ContactFormProps {
-  name: {
-    first: string
-    last: string
-  }
+  firstName: string
+  lastName: string
   email: string
   phone: string
   subject: string
@@ -16,7 +15,7 @@ export interface ContactFormProps {
 }
 
 const subjects = [
- 'Algebra', 
+  'Algebra', 
   'Geometry', 
   'Trigonometry',
   'Calculus', 
@@ -40,7 +39,24 @@ let apiResponse = {
   message: "(no response yet)"
 }
 
-const apiEndpoint = "http://127.0.0.1:5000/contacts";
+// const apiEndpoint = "http://127.0.0.1:5000/contacts";
+const apiEndpoint = "/api/submitContactForm";
+
+// helper function to check if form data is valid
+const validFormData = (data: ContactFormProps): boolean => {
+  if (!validator.isEmail(data.email)) {
+    return false;
+  }
+
+  if (data.phone) {
+    const phone = data.phone.replace(/[-()\s]/g, '');
+    if (!validator.isMobilePhone(phone, 'en-US', { strictMode: false})) {
+      return false;
+    }
+  }
+
+  return true;
+};
 
 export const ContactForm: React.FC = () => {
   const {
@@ -48,6 +64,67 @@ export const ContactForm: React.FC = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<ContactFormProps>();
+
+  const [formData, setFormData] = useState<ContactFormProps>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      [event.target.name]: event.target.value,
+    });
+  };
+
+  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
+    console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
+    event?.preventDefault();
+    if (!validFormData(data)) {
+      console.error(`Invalid form data: ${JSON.stringify(data, null, 2)}`);
+      apiResponse.message = "Invalid form data";
+      return;
+    }
+    const form = event?.target;
+    const headers = {
+      "Content-Type": "application/json",
+    };
+    const options = {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(data),
+    };
+    try {
+      await fetch(apiEndpoint, options)
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();      
+      })
+      .then(newUserData => {
+        console.log(`response from API:`, newUserData);
+        apiResponse.message = "Success!";
+        setFormData({ firstName: "", lastName: "", email: "", phone: "", subject: "", message: "" });
+        // DEBUG: navigate to allcontacts page
+        navigate('/success');
+//        navigate('/success');      
+      })
+      .catch(error => {
+        console.error(`Error: ${error}`);
+        apiResponse.message = `Error: ${error}`;
+        navigate('/error');
+      });
+    } catch (error) {
+      console.error(`Error: ${error}`);
+      apiResponse.message = `Error: ${error}`;
+      navigate('/error');
+    }    
+  };    
 
   // const onSubmit: SubmitHandler<ContactFormProps> = (data: ContactFormProps) => {
   //   console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
@@ -91,12 +168,6 @@ export const ContactForm: React.FC = () => {
 //     }   
 //   }
 
-  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
-    console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-    event?.preventDefault();
-    const form = event?.target;
-    
-  }
 
   renderCount++;
 
@@ -128,14 +199,14 @@ export const ContactForm: React.FC = () => {
                   id="firstname"
                   type="text"
                   autoComplete="off"
-                  aria-invalid={errors.name?.first ? "true" : "false"}
+                  aria-invalid={errors.firstName ? "true" : "false"}
                   placeholder="First Name..."
-                  {...register("name.first", { required: true, maxLength: 80 })}
+                  {...register("firstName", { required: true, maxLength: 80 })}
                 />
-                {errors.name && errors.name.first && errors.name.first.type === "required" && (
+                {errors && errors.firstName && errors.firstName.type === "required" && (
                   <span role="alert">This is required</span>
                 )}
-                {errors.name && errors.name.first && errors.name.first.type === "maxLength" && (
+                {errors && errors.firstName && errors.firstName.type === "maxLength" && (
                   <span role="alert">Max length exceeded</span>
                 )}
               </div>
@@ -150,14 +221,14 @@ export const ContactForm: React.FC = () => {
                   id="lastname"
                   type="text"
                   autoComplete="off"
-                  aria-invalid={errors.name?.last ? "true" : "false"}
+                  aria-invalid={errors.lastName ? "true" : "false"}
                   placeholder="Last Name..."
-                  {...register("name.last", { required: true, maxLength: 80 })}
+                  {...register("lastName", { required: true, maxLength: 80 })}
                 />
-                {errors.name && errors.name.last && errors.name.last.type === "required" && (
+                {errors.lastName && errors.lastName.type === "required" && (
                   <span role="alert">This is required</span>
                 )}
-                {errors.name && errors.name.last && errors.name.last.type === "maxLength" && (
+                {errors.lastName && errors.lastName.type === "maxLength" && (
                   <span role="alert">Max length exceeded</span>
                 )}
               </div>

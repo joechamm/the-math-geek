@@ -42,12 +42,16 @@ const config: GatsbyConfig = {
     {
       resolve: "gatsby-source-mongodb",
       options: {
-        dbName: "test",
-        collection: "students",
+        dbName: "atlasTest",
+        collection: "mathGeekContacts",
         server: {
-          address: "localhost",
+          address: "atlascluster.z1xptdb.mongodb.net",
           port: 27017
         },
+        auth: {
+          user: "math-geek-test-user",
+          password: "C9oYX9wNTbziDVXr"
+        }
       }
     },
     "gatsby-plugin-vanilla-extract"
