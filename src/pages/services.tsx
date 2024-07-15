@@ -94,7 +94,7 @@ const ServicesPage = () => {
             </Section>
             <Section heading="Pricing">
               <p>
-                My current rate is $65 for a 1-hr session.
+                My current rate is $50 for a 1-hr session.
               </p>
             </Section>
         </Animation>

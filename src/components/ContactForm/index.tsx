@@ -33,13 +33,6 @@ const subjects = [
   'Other'
 ];
 
-let renderCount = 0;
-
-let apiResponse = {
-  message: "(no response yet)"
-}
-
-// const apiEndpoint = "http://127.0.0.1:5000/contacts";
 const apiEndpoint = "/api/submitContactForm";
 
 // helper function to check if form data is valid
@@ -85,8 +78,7 @@ export const ContactForm: React.FC = () => {
     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
     event?.preventDefault();
     if (!validFormData(data)) {
-      console.error(`Invalid form data: ${JSON.stringify(data, null, 2)}`);
-      apiResponse.message = "Invalid form data";
+      console.error(`Invalid form data: ${JSON.stringify(data, null, 2)}`);      
       return;
     }
     const form = event?.target;
@@ -107,80 +99,25 @@ export const ContactForm: React.FC = () => {
         return res.json();      
       })
       .then(newUserData => {
-        console.log(`response from API:`, newUserData);
-        apiResponse.message = "Success!";
         setFormData({ firstName: "", lastName: "", email: "", phone: "", subject: "", message: "" });
-        // DEBUG: navigate to allcontacts page
-        navigate('/success');
-//        navigate('/success');      
+        navigate('/success'); 
       })
       .catch(error => {
-        console.error(`Error: ${error}`);
-        apiResponse.message = `Error: ${error}`;
+        console.error(`Error: ${error}`);      
         navigate('/error');
       });
     } catch (error) {
-      console.error(`Error: ${error}`);
-      apiResponse.message = `Error: ${error}`;
+      console.error(`Error: ${error}`);     
       navigate('/error');
     }    
   };    
 
-  // const onSubmit: SubmitHandler<ContactFormProps> = (data: ContactFormProps) => {
-  //   console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-
-  //   fetch(`/api/form`, {
-  //     method: "POST",
-  //     body: JSON.stringify(data),
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     },
-  //   })
-  //     .then(res => res.json())
-  //     .then(body => {
-  //       console.log(`response from API:`, body)
-  //     })
-  // }
-
-//   const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
-//     console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-//     event?.preventDefault();
-//     const form = event?.target;
-//     try {
-//       await fetch('http://127.0.0.1:5000/contacts', {
-//         method: 'POST',
-//         body: JSON.stringify(data),
-//         headers: {
-//           'Content-Type': 'application/json',
-//         },
-//       })
-//       .then(res => res.text())
-//       .then(body => {
-//         console.log(`response from API:`, body);
-//         apiResponse.message = body;
-// //        navigate("/success");
-//         navigate(form.getAttribute("action"));
-//       });
-//     } catch (error) {
-//       console.error(`Error: ${error}`);
-//       apiResponse = { message: `Error: ${error}` };
-//       navigate("/error");
-//     }   
-//   }
-
-
-  renderCount++;
-
   return (
-    <div className={styles.container}>
-      <div>Render count: {renderCount}</div>
-      <div>API response: {apiResponse.message}</div>
+    <div className={styles.container}>      
       <form
         className={styles.form}
         name="Contact Form"        
         onSubmit={handleSubmit(onSubmit)}
-        // method="POST"
-        // action="/success/"
       >
         <input type="hidden" name="form-name" value="contact" />
         <section role="region" aria-labelledby="contact-form-header">
@@ -298,16 +235,6 @@ export const ContactForm: React.FC = () => {
               </option>
             ))}
           </select>
-          {/* <input
-            className={styles.textInput}
-            id="subject"
-            type="text"
-            autoComplete="off"
-            aria-invalid={errors.subject ? "true" : "false"}
-            placeholder="Subject..."
-            {...register("subject", {
-              required: false, })}
-          /> */}
         </section>
         <section role="region" aria-labelledby="message">
           <label htmlFor="message">Send Me A Message</label>
