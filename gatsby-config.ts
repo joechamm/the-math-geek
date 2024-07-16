@@ -16,14 +16,14 @@ const config: GatsbyConfig = {
     title: "The Math Geek",
     description: "A blog about math and programming",
     author: "Joseph Cunningham",
-    siteUrl: "http://localhost:8000"
+    siteUrl: "https://www.themathgeek.pro"
   },
   graphqlTypegen: true,
   plugins: [
     {
       resolve: "gatsby-theme-portfolio-minimal",
       options: {
-        siteUrl: "http://localhost:8000",
+        siteUrl: "https://www.themathgeek.pro",
         manifestSettings: {
           favicon: "./content/images/math_geek_icon_015.png",
           siteName: "The Math Geek",
