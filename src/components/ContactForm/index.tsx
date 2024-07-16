@@ -74,14 +74,13 @@ export const ContactForm: React.FC = () => {
     });
   };
 
-  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps, event) => {
-    console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
-    event?.preventDefault();
+  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps) => {
+  
     if (!validFormData(data)) {
       console.error(`Invalid form data: ${JSON.stringify(data, null, 2)}`);      
       return;
     }
-    const form = event?.target;
+
     const headers = {
       "Content-Type": "application/json",
     };
