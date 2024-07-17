@@ -20,11 +20,11 @@ body[data-theme='lightTheme'] {
 }
 
 body[data-theme='darkTheme'] {
-  --primary-color: #4499d2;
-  --secondary-color: #2d72b1;
+  --primary-color: #eeeef0;
+  --secondary-color: #7dc3f6;
   --tertiary-color: #022e4f;
-  --text-color: hsl(204, 61%, 85%);
-  --subtext-color: #aaaaaa;
+  --text-color: #b5b7c0;
+  --subtext-color: #7dc3f6;
   --background-color: #022e4f;
   --card-background-color: #1c1c1c;
   --scroll-bar-color: rgba(255, 255, 255, 0.5);
