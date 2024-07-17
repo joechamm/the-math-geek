@@ -1,0 +1,15 @@
+{
+  "name": "Joseph Cunningham",
+  "email": "joechamm@outlook.com",
+  "phone": "+1 (864) 704-2362",
+  "description": "Contact me for any inquiries or questions. I am always open to new opportunities and challenges.",
+  "image": {
+    "src": "../../images/profile_005.png",
+    "alt": "Joseph Cunningham",
+    "objectFit": "cover"
+  },
+  "socialProfiles": {
+    "from": ["Mail", "YouTube", "LinkedIn", "Twitter"],
+    "showIcons": true
+  }
+}

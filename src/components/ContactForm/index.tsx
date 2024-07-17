@@ -1,0 +1,259 @@
+import * as React from "react";
+import { useState } from "react";
+import * as styles from "./styles.module.css"
+import { useForm, SubmitHandler } from "react-hook-form"
+import { navigate } from "gatsby"
+import validator from "validator";
+
+export interface ContactFormProps {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  subject: string
+  message: string
+}
+
+const subjects = [
+  'Algebra', 
+  'Geometry', 
+  'Trigonometry',
+  'Calculus', 
+  'Pre-Calculus', 
+  'Probability & Statistics', 
+  'Physics', 
+  'SAT/ACT', 
+  'Differential Equations', 
+  'Discrete Math', 
+  'Number Theory', 
+  'Linear Algebra', 
+  'Real Analysis', 
+  'Complex Analysis', 
+  'Abstract Algebra', 
+  'Other'
+];
+
+const apiEndpoint = "/api/submitContactForm";
+
+// helper function to check if form data is valid
+const validFormData = (data: ContactFormProps): boolean => {
+  if (!validator.isEmail(data.email)) {
+    return false;
+  }
+
+  if (data.phone) {
+    const phone = data.phone.replace(/[-()\s]/g, '');
+    if (!validator.isMobilePhone(phone, 'en-US', { strictMode: false})) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+export const ContactForm: React.FC = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ContactFormProps>();
+
+  const [formData, setFormData] = useState<ContactFormProps>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      [event.target.name]: event.target.value,
+    });
+  };
+
+  const onSubmit: SubmitHandler<ContactFormProps> = async (data: ContactFormProps) => {
+  
+    if (!validFormData(data)) {
+      console.error(`Invalid form data: ${JSON.stringify(data, null, 2)}`);      
+      return;
+    }
+
+    const headers = {
+      "Content-Type": "application/json",
+    };
+    const options = {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(data),
+    };
+    try {
+      await fetch(apiEndpoint, options)
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();      
+      })
+      .then(newUserData => {
+        setFormData({ firstName: "", lastName: "", email: "", phone: "", subject: "", message: "" });
+        navigate('/success'); 
+      })
+      .catch(error => {
+        console.error(`Error: ${error}`);      
+        navigate('/error');
+      });
+    } catch (error) {
+      console.error(`Error: ${error}`);     
+      navigate('/error');
+    }    
+  };    
+
+  return (
+    <div className={styles.container}>      
+      <form
+        className={styles.form}
+        name="Contact Form"        
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <section role="region" aria-labelledby="contact-form-header">
+          <h2 id="contact-form-header">Contact Form</h2>
+        </section>
+        <section role="region" aria-labelledby="contact-info">
+          <fieldset>
+            <legend>Name</legend>
+            <div className={styles.formRow}>
+              <div className={styles.formCol25}>
+                <label htmlFor="firstname">First Name:</label>
+              </div>
+              <div className={styles.formCol75}>
+                <input
+                  className={styles.textInput}
+                  id="firstname"
+                  type="text"
+                  autoComplete="off"
+                  aria-invalid={errors.firstName ? "true" : "false"}
+                  placeholder="First Name..."
+                  {...register("firstName", { required: true, maxLength: 80 })}
+                />
+                {errors && errors.firstName && errors.firstName.type === "required" && (
+                  <span role="alert">This is required</span>
+                )}
+                {errors && errors.firstName && errors.firstName.type === "maxLength" && (
+                  <span role="alert">Max length exceeded</span>
+                )}
+              </div>
+            </div>
+            <div className={styles.formRow}>
+              <div className={styles.formCol25}>
+                <label htmlFor="lastname">Last Name:</label>
+              </div>
+              <div className={styles.formCol75}>
+                <input
+                  className={styles.textInput}
+                  id="lastname"
+                  type="text"
+                  autoComplete="off"
+                  aria-invalid={errors.lastName ? "true" : "false"}
+                  placeholder="Last Name..."
+                  {...register("lastName", { required: true, maxLength: 80 })}
+                />
+                {errors.lastName && errors.lastName.type === "required" && (
+                  <span role="alert">This is required</span>
+                )}
+                {errors.lastName && errors.lastName.type === "maxLength" && (
+                  <span role="alert">Max length exceeded</span>
+                )}
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Contact Info</legend>
+            <div className={styles.formRow}>
+              <div className={styles.formCol25}>
+                <label htmlFor="email">Email:</label>
+              </div>
+              <div className={styles.formCol75}>
+                <input
+                  className={styles.emailInput}
+                  id="email"
+                  type="email"
+                  autoComplete="off"
+                  placeholder="(required)"
+                  aria-invalid={errors.email ? "true" : "false"}
+                  {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
+                />
+                {errors.email && errors.email.type === "required" && (
+                  <span role="alert">This is required</span>
+                )}
+                {errors.email && errors.email.type === "pattern" && (
+                  <span role="alert">Invalid email</span>
+                )}
+              </div>
+            </div>
+            <div className={styles.formRow}>
+              <div className={styles.formCol25}>
+                <label htmlFor="phone">Phone:</label>
+              </div>
+              <div className={styles.formCol75}>
+                <input
+                  className={styles.telInput}
+                  id="phone"
+                  type="tel"
+                  placeholder="(optional)"
+                  autoComplete="off"
+                  aria-invalid={errors.phone ? "true" : "false"}
+                  {...register("phone", {
+                    required: false, })}
+                />
+                {errors.phone && errors.phone.type === "required" && (
+                  <span role="alert">This is required</span>
+                )}
+                {errors.phone && errors.phone.type === "pattern" && (
+                  <span role="alert">Invalid phone number</span>
+                )}
+              </div>
+            </div>
+          </fieldset>
+        </section>
+        <section role="region" aria-labelledby="subject">
+          <label htmlFor="subject">Subject</label>
+          <select
+            className={styles.selectInput}
+            id="subject"
+            aria-invalid={errors.subject ? "true" : "false"}
+            {...register("subject", {
+              required: false, })}
+          >
+            {subjects.map((subject) => (
+              <option key={subject} value={subject}>
+                {subject}
+              </option>
+            ))}
+          </select>
+        </section>
+        <section role="region" aria-labelledby="message">
+          <label htmlFor="message">Send Me A Message</label>
+          <textarea
+            className={styles.textarea}
+            id="message"
+            aria-invalid={errors.message ? "true" : "false"}
+            placeholder="Your message here..."
+            autoComplete="off"
+            rows={5}
+            {...register("message", {
+              required: false, })}
+            >
+          </textarea>
+        </section>
+        <section role="region" aria-labelledby="submit">
+          <input className={styles.submitButton} type="submit" />
+          
+        </section>
+      </form>
+    </div>
+  )
+}

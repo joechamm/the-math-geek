@@ -1,0 +1,67 @@
+{
+  "siteMetadata": {
+    "language": "en",
+    "siteUrl": "https://www.themathgeek.pro",
+    "title": "The Math Geek",
+    "titleTemplate": "%s · Portfolio",
+    "description": "A professional math and physics tutor offering in-person services for high school and college students in the Greenville, SC area.",
+    "author": "Joseph Cunningham",
+    "avatar": "./images/profile_009.png",
+    "bio": "Joseph Cunningham is a professional math and physics tutor offering in-person services for high school and college students in the Greenville, SC area.",
+    "social": {
+      "behance": "https://www.behance.net/josephcunning5",
+      "github": "https://github.com/joechamm",
+      "linkedin": "https://www.linkedin.com/in/joseph-cunningham-55800153/",
+      "mail": "mailto:joechamm@outlook.com",
+      "twitter": "https://twitter.com/joechammUTMath",
+      "tutor.com": "https://www.tutor.com/tutor-search/tutor/joseph-c--1653770",
+      "youtube": "https://www.youtube.com/@TheMathGeekTutoring"
+    }
+  },
+  "siteConfiguration": {
+    "logo": {
+      "text": "The Math Geek",
+      "image": "./images/logo_v10.png",
+      "imageDark": "./images/logo_v11.png"
+    },
+    "navigation": {
+      "header": [
+        {
+          "label": "About",
+          "url": "/about"
+        },
+        {
+          "label": "Services",
+          "url": "/services"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "Blog",
+          "url": "/blog"
+        }
+      ],
+      "ctaButton": {
+        "label": "Book a Session",
+        "url": "/contact"
+      },
+      "footer": [
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        },
+        {
+          "label": "Imprint",
+          "url": "/imprint"
+        }
+      ]
+    },
+    "featureToggles": {
+      "useDarkModeAsDefault": false,
+      "useDarkModeBasedOnUsersPreference": true,
+      "useCookieBar": false
+    }
+  }
+}

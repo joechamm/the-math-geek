@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "visible": true,
+      "category": "Math Tutoring",
+      "title": "Learn Math from the Best",
+      "description": "The best math tutoring service in the world. We have the best tutors and the best prices. We are the best.",
+      "tags": ["math", "tutoring", "education"],
+      "image": {
+        "src": "../../images/math_geek_hero_042.png",
+        "alt": "Math Tutoring Services",
+        "linkTo": "",
+        "objectFit": ""
+      },
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/joechamm"
+        },
+        {
+          "type": "external",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "button": {
+    "visible": true,
+    "label": "Check out my YouTube Channel",
+    "url": "https://youtube.com/@TheMathGeekTutoring"
+  }
+}
