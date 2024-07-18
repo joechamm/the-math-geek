@@ -1,5 +1,7 @@
 import { globalStyle, style } from "@vanilla-extract/css";
-import { vars } from "../../gatsby-theme-portfolio-minimal/globalStyles/globalTheme.css";
+import { vars } from "../../styles/globalTheme.css";
+import { sprinkles } from "../../styles/sprinkles.css";
+import type { Sprinkles } from "../../styles/sprinkles.css";
 
 export const form = style({
     padding: '20px',

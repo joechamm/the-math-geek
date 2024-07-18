@@ -3112,6 +3112,11 @@
   resolved "https://registry.yarnpkg.com/@vanilla-extract/private/-/private-1.0.5.tgz#8c08ac4851f4cc89a3dcdb858d8938e69b1481c4"
   integrity sha512-6YXeOEKYTA3UV+RC8DeAjFk+/okoNz/h88R+McnzA2zpaVqTR/Ep+vszkWYlGBcMNO7vEkqbq5nT/JMMvhi+tw==
 
+"@vanilla-extract/sprinkles@^1.6.2":
+  version "1.6.2"
+  resolved "https://registry.yarnpkg.com/@vanilla-extract/sprinkles/-/sprinkles-1.6.2.tgz#014831f678ccacc0802f7e0aa4a88ccfb6832667"
+  integrity sha512-SZdrxzpAFIpRImqY/N54wODYyn6swuz+Lerd7Y1ZX5/148e6J9smpsfBf/iQpmGo17OS9b+AdYBOn7OF9cn/vA==
+
 "@vanilla-extract/webpack-plugin@^2.3.9":
   version "2.3.11"
   resolved "https://registry.yarnpkg.com/@vanilla-extract/webpack-plugin/-/webpack-plugin-2.3.11.tgz#51004426d0a437485feade7f1c48ee11c7cb6d4e"
