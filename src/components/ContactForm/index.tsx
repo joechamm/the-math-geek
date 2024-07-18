@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useState } from "react";
-import * as styles from "./styles.module.css"
+//import * as styles from "./index.module.css"
+import * as styles from './index.module.css';
 import { useForm, SubmitHandler } from "react-hook-form"
 import { navigate } from "gatsby"
 import validator from "validator";

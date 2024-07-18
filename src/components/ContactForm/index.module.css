@@ -2,6 +2,7 @@
   padding: 20px;
   border-radius: 4px;
   background-color: var(--primary-color);
+  color: var(--text-color);
 }
 
 .formRow {
@@ -41,8 +42,8 @@
 }
 
 .submitButton {
-  background-color: var(--secondary-color);
-  color: var(--background-color);
+  background-color: var(--tertiary-color);
+  color: var(--text-color);
   padding: 12px 20px;
   border: none;
   border-radius: 4px;
@@ -51,7 +52,8 @@
 }
 
 .submitButton:hover {
-  background-color: var(--tertiary-color);
+  filter: brightness(120%);
+
 }
 
 @media screen and (max-width: 600px) {
@@ -62,9 +64,9 @@
 }
 
 .container {
-  background-color: var(--background-color);
-  padding: 20px;
-  border-radius: var(--border-radius);
+
+  padding: 6px;
+  border-radius: 6px;
 }
 
 .textarea {
@@ -99,8 +101,7 @@
   box-sizing: border-box;
   resize: vertical;
   margin-top: 6px;
-  margin-bottom: 16px;
-  color: var(--text-color);
+  margin-bottom: 16px;  
 }
 
 .emailInput {
@@ -111,7 +112,6 @@
   resize: vertical;
   margin-top: 6px;
   margin-bottom: 16px;
-  color: var(--text-color);
   width: 95%;
 }
 
@@ -122,8 +122,7 @@
   box-sizing: border-box;
   resize: vertical;
   margin-top: 6px;
-  margin-bottom: 16px;
-  color: var(--text-color);
+  margin-bottom: 16px;  
   width: 95%;
 }
 
@@ -138,8 +137,7 @@
   border: 1px solid var(--background-color);
   border-radius: 4px;
   box-sizing: border-box;
-  resize: vertical;
-  color: var(--text-color);
+  resize: vertical; 
 }
 
 .form fieldset {
@@ -171,12 +169,12 @@
 .form input[type="email"],
 .form input[type="tel"],
 .form textarea {
-  color: var(--text-color);
+  color: #000;
 }
 
 .form input[type="text"]::placeholder,
 .form input[type="email"]::placeholder,
 .form input[type="tel"]::placeholder,
 .form textarea::placeholder {
-  color: var(--code-block-comment);
+  color: #333;
 }
