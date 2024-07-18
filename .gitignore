@@ -106,6 +106,9 @@ dist
 # https://nextjs.org/blog/next-9-1#public-directory-support
 public
 
+# gatsby types
+src/gatsby-types.d.ts
+
 # vuepress build output
 .vuepress/dist
 

@@ -9,14 +9,25 @@
  */
 import type { GatsbyConfig } from "gatsby";
 
-// require("dotenv").config({ path: `.env.${process.env.NODE_ENV}` });
-
 const config: GatsbyConfig = {
   siteMetadata: {
     title: "The Math Geek",
-    description: "A blog about math and programming",
+    description: "An expert mathematics tutor in the Greenville, SC area.",
     author: "Joseph Cunningham",
-    siteUrl: "https://www.themathgeek.pro"
+    siteUrl: "https://www.themathgeek.pro",
+    siteLanguage: 'en-us',
+    siteKeywords: [
+      'math',
+      'tutor',
+      'education',
+      'greenville',
+      'south carolina',
+    ],
+    geo: {
+      region: 'US-SC',
+      placename: 'Greenville, SC',
+      postalCode: '29687',
+    },
   },
   graphqlTypegen: true,
   plugins: [
