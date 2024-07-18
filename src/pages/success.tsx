@@ -1,9 +1,6 @@
-import * as React from "react"
-import { GatsbyImage, StaticImage } from "gatsby-plugin-image"
+import * as React from 'react';
 import {
-  ContactSection,
   Section,
-  Animation,
   Page,
   Seo
 } from "gatsby-theme-portfolio-minimal"

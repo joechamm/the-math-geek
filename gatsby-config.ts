@@ -41,7 +41,6 @@ const config: GatsbyConfig = {
         }
       }
     },
-    "gatsby-plugin-vanilla-extract",
     "gatsby-plugin-netlify",
   ]
 }
