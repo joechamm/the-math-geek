@@ -50,5 +50,3 @@ This approach suits students who are willing to try — including students who a
 I tutor GED preparation, algebra, trigonometry, calculus, linear algebra, and physics, in person in the Greenville/Spartanburg area and virtually wherever you are. If you'd like a coach in your corner — someone who will let you drive, and step in exactly when it counts — get in touch through themathgeek.pro.
 
 ---
-
-*Next week: GED Math Without the Panic — why reading the question twice beats calculating faster.*
