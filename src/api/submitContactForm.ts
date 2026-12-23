@@ -26,9 +26,9 @@ interface ContactFormProps {
 
 async function sendTemplateEmail(
   template: string,
-  payload: { from: string; to: string; subject: string; parameters: Record<string, string> }
+  payload: { from: string; to: string; subject: string; parameters: Record<string, string> },
+  siteUrl: string
 ) {
-  const siteUrl = process.env.URL || process.env.DEPLOY_PRIME_URL;
   const response = await fetch(`${siteUrl}/.netlify/functions/emails/${template}`, {
     headers: {
       'netlify-emails-secret': process.env.NETLIFY_EMAILS_SECRET as string,
@@ -61,6 +61,13 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
     return;
   }
 
+  // Derive the site origin from the incoming request so this works in
+  // production, deploy previews, and netlify dev (where process.env.URL
+  // still points at the production site).
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const proto = req.headers['x-forwarded-proto'] || 'https';
+  const siteUrl = host ? `${proto}://${host}` : process.env.URL;
+
   try {
     // Send the inquiry to Joseph
     await sendTemplateEmail('contact-inquiry', {
@@ -74,7 +81,7 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
         subject: subject || '(none)',
         message
       }
-    });
+    }, siteUrl as string);
 
     // Send a confirmation to the visitor
     await sendTemplateEmail('contact-confirmation', {
@@ -82,7 +89,7 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
       to: email,
       subject: 'Thank you for contacting The Math Geek!',
       parameters: { name: firstName }
-    });
+    }, siteUrl as string);
 
     res.status(201).json({ message: "Form submitted successfully" });
   } catch (error) {
