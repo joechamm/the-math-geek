@@ -1,15 +1,18 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby';
-import nodemailer from 'nodemailer';
 
-// Mail is sent through Mailgun's SMTP relay so the From address can be
-// on the themathgeek.pro domain. Configure in Netlify:
-//   MAILGUN_SMTP_LOGIN     e.g. postmaster@mg.themathgeek.pro
-//   MAILGUN_SMTP_PASSWORD  the SMTP password for that login
-//   SEND_FROM              e.g. joseph@themathgeek.pro (verified domain)
-//   CONTACT_TO             where inquiries are delivered (defaults to SEND_FROM)
-const smtpLogin = process.env.MAILGUN_SMTP_LOGIN;
-const smtpPassword = process.env.MAILGUN_SMTP_PASSWORD;
-const sendFrom = process.env.SEND_FROM || smtpLogin;
+// Sends through the Netlify Email Integration (Mailgun provider), which
+// exposes a generated handler per template in ./emails:
+//   POST /.netlify/functions/emails/contact-inquiry
+//   POST /.netlify/functions/emails/contact-confirmation
+// Configure in Netlify (Project configuration > Emails, or env vars):
+//   NETLIFY_EMAILS_PROVIDER=mailgun
+//   NETLIFY_EMAILS_PROVIDER_API_KEY=<Mailgun API key>
+//   NETLIFY_EMAILS_MAILGUN_DOMAIN=<verified Mailgun domain>
+//   NETLIFY_EMAILS_MAILGUN_HOST_REGION=non-eu (or eu)
+//   NETLIFY_EMAILS_SECRET=<secret the handler checks>
+//   SEND_FROM=e.g. joseph@themathgeek.pro
+//   CONTACT_TO=where inquiries are delivered (defaults to SEND_FROM)
+const sendFrom = process.env.SEND_FROM;
 const contactTo = process.env.CONTACT_TO || sendFrom;
 
 interface ContactFormProps {
@@ -21,15 +24,23 @@ interface ContactFormProps {
   message: string;
 }
 
-const transporter = nodemailer.createTransport({
-  host: 'smtp.mailgun.org',
-  port: 587,
-  secure: false,
-  auth: {
-    user: `${smtpLogin}`,
-    pass: `${smtpPassword}`
+async function sendTemplateEmail(
+  template: string,
+  payload: { from: string; to: string; subject: string; parameters: Record<string, string> }
+) {
+  const siteUrl = process.env.URL || process.env.DEPLOY_PRIME_URL;
+  const response = await fetch(`${siteUrl}/.netlify/functions/emails/${template}`, {
+    headers: {
+      'netlify-emails-secret': process.env.NETLIFY_EMAILS_SECRET as string,
+      'Content-Type': 'application/json'
+    },
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) {
+    throw new Error(`Email handler ${template} failed: ${response.status} ${await response.text()}`);
   }
-});
+}
 
 export default async function submitContactForm(req: GatsbyFunctionRequest<ContactFormProps>, res: GatsbyFunctionResponse) {
   if (req.method === 'OPTIONS') {
@@ -51,21 +62,26 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
   }
 
   try {
-    // Send the inquiry to Joseph, with the visitor as reply-to
-    await transporter.sendMail({
-      from: `The Math Geek <${sendFrom}>`,
+    // Send the inquiry to Joseph
+    await sendTemplateEmail('contact-inquiry', {
+      from: `${sendFrom}`,
       to: `${contactTo}`,
-      replyTo: email,
       subject: subject ? `Contact form: ${subject}` : 'Contact form submission',
-      text: `Name: ${firstName} ${lastName || ''}\nEmail: ${email}\nPhone: ${phone || '(not provided)'}\nSubject: ${subject || '(none)'}\n\n${message}`
+      parameters: {
+        name: `${firstName} ${lastName || ''}`.trim(),
+        email,
+        phone: phone || '(not provided)',
+        subject: subject || '(none)',
+        message
+      }
     });
 
     // Send a confirmation to the visitor
-    await transporter.sendMail({
-      from: `The Math Geek <${sendFrom}>`,
+    await sendTemplateEmail('contact-confirmation', {
+      from: `${sendFrom}`,
       to: email,
       subject: 'Thank you for contacting The Math Geek!',
-      text: `Hi ${firstName},\n\nThank you for contacting The Math Geek. We have received your message and will respond as soon as possible.\n\nBest,\nJoseph Cunningham\nThe Math Geek`
+      parameters: { name: firstName }
     });
 
     res.status(201).json({ message: "Form submitted successfully" });
