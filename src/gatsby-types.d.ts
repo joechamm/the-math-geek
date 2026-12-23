@@ -2595,29 +2595,77 @@ type MarkdownRemarkFilterListInput = {
 };
 
 type MarkdownRemarkFrontmatter = {
+  readonly banner: Maybe<MarkdownRemarkFrontmatterBanner>;
+  readonly categories: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
+  readonly date: Maybe<Scalars['Date']>;
+  readonly description: Maybe<Scalars['String']>;
   readonly imageAlt: Maybe<Scalars['String']>;
   readonly imageSrc: Maybe<File>;
+  readonly keywords: Maybe<ReadonlyArray<Maybe<Scalars['String']>>>;
   readonly sectionId: Maybe<Scalars['String']>;
   readonly title: Maybe<Scalars['String']>;
 };
 
+
+type MarkdownRemarkFrontmatter_dateArgs = {
+  difference: InputMaybe<Scalars['String']>;
+  formatString: InputMaybe<Scalars['String']>;
+  fromNow: InputMaybe<Scalars['Boolean']>;
+  locale: InputMaybe<Scalars['String']>;
+};
+
+type MarkdownRemarkFrontmatterBanner = {
+  readonly alt: Maybe<Scalars['String']>;
+  readonly src: Maybe<File>;
+};
+
+type MarkdownRemarkFrontmatterBannerFieldSelector = {
+  readonly alt: InputMaybe<FieldSelectorEnum>;
+  readonly src: InputMaybe<FileFieldSelector>;
+};
+
+type MarkdownRemarkFrontmatterBannerFilterInput = {
+  readonly alt: InputMaybe<StringQueryOperatorInput>;
+  readonly src: InputMaybe<FileFilterInput>;
+};
+
+type MarkdownRemarkFrontmatterBannerSortInput = {
+  readonly alt: InputMaybe<SortOrderEnum>;
+  readonly src: InputMaybe<FileSortInput>;
+};
+
 type MarkdownRemarkFrontmatterFieldSelector = {
+  readonly banner: InputMaybe<MarkdownRemarkFrontmatterBannerFieldSelector>;
+  readonly categories: InputMaybe<FieldSelectorEnum>;
+  readonly date: InputMaybe<FieldSelectorEnum>;
+  readonly description: InputMaybe<FieldSelectorEnum>;
   readonly imageAlt: InputMaybe<FieldSelectorEnum>;
   readonly imageSrc: InputMaybe<FileFieldSelector>;
+  readonly keywords: InputMaybe<FieldSelectorEnum>;
   readonly sectionId: InputMaybe<FieldSelectorEnum>;
   readonly title: InputMaybe<FieldSelectorEnum>;
 };
 
 type MarkdownRemarkFrontmatterFilterInput = {
+  readonly banner: InputMaybe<MarkdownRemarkFrontmatterBannerFilterInput>;
+  readonly categories: InputMaybe<StringQueryOperatorInput>;
+  readonly date: InputMaybe<DateQueryOperatorInput>;
+  readonly description: InputMaybe<StringQueryOperatorInput>;
   readonly imageAlt: InputMaybe<StringQueryOperatorInput>;
   readonly imageSrc: InputMaybe<FileFilterInput>;
+  readonly keywords: InputMaybe<StringQueryOperatorInput>;
   readonly sectionId: InputMaybe<StringQueryOperatorInput>;
   readonly title: InputMaybe<StringQueryOperatorInput>;
 };
 
 type MarkdownRemarkFrontmatterSortInput = {
+  readonly banner: InputMaybe<MarkdownRemarkFrontmatterBannerSortInput>;
+  readonly categories: InputMaybe<SortOrderEnum>;
+  readonly date: InputMaybe<SortOrderEnum>;
+  readonly description: InputMaybe<SortOrderEnum>;
   readonly imageAlt: InputMaybe<SortOrderEnum>;
   readonly imageSrc: InputMaybe<FileSortInput>;
+  readonly keywords: InputMaybe<SortOrderEnum>;
   readonly sectionId: InputMaybe<SortOrderEnum>;
   readonly title: InputMaybe<SortOrderEnum>;
 };

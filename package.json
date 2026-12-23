@@ -4,7 +4,7 @@
   "description": "A blog about math and programming",
   "version": "0.1.0",
   "author": "Joseph Cunningham <joechamm@outlook.com>",
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
   "license": "MIT",
   "scripts": {
     "test": "echo \"Yarn Test Script\"... Nonexistent at the moment.",
@@ -49,5 +49,19 @@
     "gatsby-plugin-netlify": "^5.1.1",
     "prettier": "3.2.5",
     "typescript": "^5.4.5"
+  },
+  "allowScripts": {
+    "gatsby-cli@5.13.3": true,
+    "gatsby@5.13.7": true,
+    "core-js@2.6.12": true,
+    "core-js@3.37.1": true,
+    "core-js-pure@3.37.1": true,
+    "lmdb@2.5.2": true,
+    "lmdb@2.5.3": true,
+    "es5-ext@0.10.64": true,
+    "sharp@0.30.7": true,
+    "sharp@0.32.6": true,
+    "msgpackr-extract@3.0.3": true,
+    "gatsby-telemetry@4.13.1": true
   }
 }
