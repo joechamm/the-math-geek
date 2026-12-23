@@ -1,9 +1,16 @@
 import { GatsbyFunctionRequest, GatsbyFunctionResponse } from 'gatsby';
 import nodemailer from 'nodemailer';
 
-const gmailUser = process.env.GMAIL_USERNAME;
-const gmailPassword = process.env.GMAIL_PASSWORD;
-const sendFrom = process.env.SEND_FROM || gmailUser;
+// Mail is sent through Mailgun's SMTP relay so the From address can be
+// on the themathgeek.pro domain. Configure in Netlify:
+//   MAILGUN_SMTP_LOGIN     e.g. postmaster@mg.themathgeek.pro
+//   MAILGUN_SMTP_PASSWORD  the SMTP password for that login
+//   SEND_FROM              e.g. joseph@themathgeek.pro (verified domain)
+//   CONTACT_TO             where inquiries are delivered (defaults to SEND_FROM)
+const smtpLogin = process.env.MAILGUN_SMTP_LOGIN;
+const smtpPassword = process.env.MAILGUN_SMTP_PASSWORD;
+const sendFrom = process.env.SEND_FROM || smtpLogin;
+const contactTo = process.env.CONTACT_TO || sendFrom;
 
 interface ContactFormProps {
   firstName: string;
@@ -15,12 +22,12 @@ interface ContactFormProps {
 }
 
 const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
+  host: 'smtp.mailgun.org',
   port: 587,
   secure: false,
   auth: {
-    user: `${gmailUser}`,
-    pass: `${gmailPassword}`
+    user: `${smtpLogin}`,
+    pass: `${smtpPassword}`
   }
 });
 
@@ -46,8 +53,8 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
   try {
     // Send the inquiry to Joseph, with the visitor as reply-to
     await transporter.sendMail({
-      from: `${sendFrom}`,
-      to: `${sendFrom}`,
+      from: `The Math Geek <${sendFrom}>`,
+      to: `${contactTo}`,
       replyTo: email,
       subject: subject ? `Contact form: ${subject}` : 'Contact form submission',
       text: `Name: ${firstName} ${lastName || ''}\nEmail: ${email}\nPhone: ${phone || '(not provided)'}\nSubject: ${subject || '(none)'}\n\n${message}`
@@ -55,7 +62,7 @@ export default async function submitContactForm(req: GatsbyFunctionRequest<Conta
 
     // Send a confirmation to the visitor
     await transporter.sendMail({
-      from: `${sendFrom}`,
+      from: `The Math Geek <${sendFrom}>`,
       to: email,
       subject: 'Thank you for contacting The Math Geek!',
       text: `Hi ${firstName},\n\nThank you for contacting The Math Geek. We have received your message and will respond as soon as possible.\n\nBest,\nJoseph Cunningham\nThe Math Geek`
