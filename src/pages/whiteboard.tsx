@@ -8,18 +8,13 @@ import React, { useEffect, useRef, useState } from 'react';
 // restored on load, so a visitor's board survives a refresh. This is
 // per-browser only; saved boards per student are a later phase.
 //
-// Communication: the "Session chat & voice" panel embeds a Jitsi Meet
-// room (free, no account) with text chat and voice/video, alongside the
-// board. The room name is random per session; share the board link and
-// room name with the student, or start a private Excalidraw live room
-// from the header for shared drawing.
+// Communication with a student during a session is handled outside
+// the board for now (private live-room link in the header).
 const STORAGE_KEY = 'themathgeek-whiteboard-scene';
 
 const WhiteboardPage: React.FC = () => {
   const [Excalidraw, setExcalidraw] = useState<React.ComponentType<any> | null>(null);
   const [initialData, setInitialData] = useState<any>(null);
-  const [showChat, setShowChat] = useState(false);
-  const [roomName, setRoomName] = useState('');
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -67,14 +62,6 @@ const WhiteboardPage: React.FC = () => {
     window.location.reload();
   };
 
-  const startChat = () => {
-    if (!roomName) {
-      const suffix = Math.random().toString(36).slice(2, 10);
-      setRoomName(`TheMathGeekSession-${suffix}`);
-    }
-    setShowChat(true);
-  };
-
   const buttonStyle: React.CSSProperties = {
     padding: '0.35rem 0.8rem',
     borderRadius: '6px',
@@ -106,9 +93,6 @@ const WhiteboardPage: React.FC = () => {
         <a href="https://excalidraw.com/#room" target="_blank" rel="noreferrer" style={buttonStyle}>
           Start a private live board
         </a>
-        <button type="button" onClick={startChat} style={buttonStyle}>
-          Session chat &amp; voice
-        </button>
         <a href="https://www.desmos.com/calculator" target="_blank" rel="noreferrer" style={buttonStyle}>
           Desmos
         </a>
@@ -124,39 +108,6 @@ const WhiteboardPage: React.FC = () => {
             <p style={{ padding: '1rem' }}>Loading whiteboard…</p>
           )}
         </div>
-        {showChat && roomName && (
-          <aside
-            style={{
-              width: 'min(380px, 45vw)',
-              borderLeft: '1px solid #e5e5e5',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <div style={{ padding: '0.5rem 0.75rem', borderBottom: '1px solid #e5e5e5', fontSize: '0.85rem' }}>
-              <strong>Session room:</strong> {roomName}
-              <br />
-              Share this room name with your student; they join at{' '}
-              <a href={`https://meet.jit.si/${roomName}`} target="_blank" rel="noreferrer">
-                meet.jit.si/{roomName}
-              </a>
-              . Use the chat icon inside for text chat.
-              <button
-                type="button"
-                onClick={() => setShowChat(false)}
-                style={{ ...buttonStyle, float: 'right', padding: '0.15rem 0.5rem' }}
-              >
-                Close
-              </button>
-            </div>
-            <iframe
-              title="Session chat and voice"
-              src={`https://meet.jit.si/${roomName}#config.prejoinPageEnabled=false&config.startWithVideoMuted=true`}
-              allow="camera; microphone; fullscreen; display-capture; autoplay"
-              style={{ flex: 1, border: 'none', width: '100%' }}
-            />
-          </aside>
-        )}
       </div>
     </main>
   );
