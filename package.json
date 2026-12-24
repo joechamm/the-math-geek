@@ -19,6 +19,7 @@
     "verbose": "gatsby develop --verbose --inspect"
   },
   "dependencies": {
+    "co-body": "^6.2.0",
     "gatsby": "^5.13.6",
     "gatsby-theme-portfolio-minimal": "^4.6.5",
     "mongodb": "^6.8.0",
