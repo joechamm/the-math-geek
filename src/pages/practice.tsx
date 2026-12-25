@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // Open practice quiz: generated arithmetic and fraction problems at
 // several levels, with instant feedback. No accounts, no tracking —
@@ -135,6 +135,22 @@ function normalize(input: string): string {
   return input.trim().toLowerCase().replace(/\s+/g, '').replace('remainder', 'r');
 }
 
+
+const TRICKS: { title: string; body: string; example: string }[] = [
+  { title: 'Multiplying by 9', body: 'Multiply by 10, then subtract the number once. The digits of 9 × n (for n up to 10) also add up to 9.', example: '9 × 7 = 70 − 7 = 63' },
+  { title: 'Multiplying by 5', body: 'Multiply by 10, then cut it in half.', example: '5 × 48 = 480 ÷ 2 = 240' },
+  { title: 'Multiplying by 11', body: 'For a two-digit number, add its digits and put the sum in the middle (carry if it passes 9).', example: '11 × 36 = 3(3+6)6 = 396' },
+  { title: 'Divisible by 2, 5, or 10?', body: 'Look at the last digit only. Even → divisible by 2. Ends in 0 or 5 → divisible by 5. Ends in 0 → divisible by 10.', example: '4,375 ends in 5, so 5 divides it; it is odd, so 2 does not.' },
+  { title: 'Divisible by 3 or 9?', body: 'Add the digits. If the sum is divisible by 3, so is the number. If the sum is divisible by 9, so is the number.', example: '2,781 → 2+7+8+1 = 18, divisible by 9, so 2,781 is too.' },
+  { title: 'Divisible by 4?', body: 'Check the last two digits as a number. If 4 divides them, 4 divides the whole number.', example: '1,316 → 16 is divisible by 4, so 1,316 is.' },
+  { title: 'Divisible by 6?', body: 'A number is divisible by 6 exactly when it is divisible by both 2 and 3.', example: '1,242 is even and 1+2+4+2 = 9, so 6 divides it.' },
+  { title: 'Squaring numbers ending in 5', body: 'Multiply the tens digit by one more than itself, then write 25 after it.', example: '35² → 3 × 4 = 12, so 1,225' },
+  { title: 'Doubling and halving', body: 'When one factor is even, halve it and double the other. The product stays the same but gets easier.', example: '16 × 25 = 8 × 50 = 400' },
+  { title: 'Percentages flip', body: 'x% of y equals y% of x. Pick whichever direction is easier.', example: '8% of 50 = 50% of 8 = 4' },
+  { title: 'Estimating before calculating', body: 'Round first and predict the size of the answer. If your exact answer is far from the estimate, you made an error — this catches misplaced decimals and dropped digits.', example: '49 × 21 ≈ 50 × 20 = 1,000, so 10,290 must be wrong.' },
+  { title: 'Checking with digit sums (casting out nines)', body: 'For addition or multiplication, the digit sum of the answer must match the digit sums of the parts (mod 9). A mismatch means an error.', example: '47 × 6 = 282: 47→2, 6→6, 2×6=12→3, and 282→3. ✓' },
+];
+
 const PracticePage: React.FC = () => {
   const [category, setCategory] = useState<CategoryId>('multiply-single');
   const [problem, setProblem] = useState<Problem>(() => makeProblem('multiply-single'));
@@ -144,6 +160,13 @@ const PracticePage: React.FC = () => {
   const [attempted, setAttempted] = useState(0);
   const [streak, setStreak] = useState(0);
   const [showHint, setShowHint] = useState(false);
+  const [quizLength, setQuizLength] = useState(10);
+  const [inQuiz, setInQuiz] = useState(false);
+  const [quizDone, setQuizDone] = useState<null | { correct: number; total: number; seconds: number }>(null);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizCorrect, setQuizCorrect] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const startRef = useRef<number>(0);
 
   const groups = useMemo(() => {
     const map = new Map<string, typeof CATEGORIES>();
@@ -154,6 +177,24 @@ const PracticePage: React.FC = () => {
     return Array.from(map.entries());
   }, []);
 
+  useEffect(() => {
+    if (!inQuiz) return;
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - startRef.current) / 1000)), 250);
+    return () => clearInterval(id);
+  }, [inQuiz]);
+
+  const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  const startQuiz = () => {
+    setInQuiz(true);
+    setQuizDone(null);
+    setQuizIndex(0);
+    setQuizCorrect(0);
+    setElapsed(0);
+    startRef.current = Date.now();
+    next(category);
+  };
+
   const next = (cat: CategoryId) => {
     setProblem(makeProblem(cat));
     setInput('');
@@ -163,6 +204,8 @@ const PracticePage: React.FC = () => {
 
   const choose = (cat: CategoryId) => {
     setCategory(cat);
+    setInQuiz(false);
+    setQuizDone(null);
     next(cat);
   };
 
@@ -170,6 +213,7 @@ const PracticePage: React.FC = () => {
     if (!input.trim() || feedback?.ok) return;
     const ok = normalize(input) === normalize(problem.answer);
     setAttempted((n) => n + 1);
+    if (inQuiz && ok) setQuizCorrect((n) => n + 1);
     if (ok) {
       setScore((n) => n + 1);
       setStreak((n) => n + 1);
@@ -214,6 +258,29 @@ const PracticePage: React.FC = () => {
         </div>
       ))}
 
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', marginTop: '1rem' }}>
+        <strong>Timed drill:</strong>
+        {[5, 10, 20].map((n) => (
+          <button key={n} type="button" onClick={() => setQuizLength(n)}
+            style={{ padding: '0.35rem 0.8rem', borderRadius: 999, border: '1px solid #ccc', cursor: 'pointer',
+              background: quizLength === n ? '#232129' : '#fff', color: quizLength === n ? '#fff' : '#232129' }}>
+            {n} questions
+          </button>
+        ))}
+        <button type="button" onClick={startQuiz}
+          style={{ padding: '0.4rem 1rem', borderRadius: 8, border: 'none', background: '#137333', color: '#fff', cursor: 'pointer', fontWeight: 600 }}>
+          Start timed quiz
+        </button>
+        {inQuiz && <span>Question {quizIndex + 1} of {quizLength} · ⏱ {formatTime(elapsed)}</span>}
+      </div>
+      {quizDone && (
+        <p style={{ marginTop: '1rem', fontWeight: 600 }}>
+          Quiz complete: {quizDone.correct} / {quizDone.total} correct in {formatTime(quizDone.seconds)}
+          {quizDone.total > 0 ? ` (${(quizDone.seconds / quizDone.total).toFixed(1)}s per question)` : ''}.
+          {quizDone.correct === quizDone.total ? ' Perfect score!' : ' Run it again and beat your time.'}
+        </p>
+      )}
+
       <section style={{ border: '1px solid #e5e5e5', borderRadius: 12, padding: '1.5rem', marginTop: '1.25rem', textAlign: 'center' }}>
         <div style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '1rem' }}>{problem.prompt}</div>
         <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -231,8 +298,21 @@ const PracticePage: React.FC = () => {
             </button>
           )}
           {feedback && (
-            <button type="button" onClick={() => next(category)} style={{ fontSize: '1.1rem', padding: '0.5rem 1.2rem', borderRadius: 8, cursor: 'pointer' }}>
-              Next problem
+            <button type="button" onClick={() => {
+              if (inQuiz) {
+                const nextIndex = quizIndex + 1;
+                if (nextIndex >= quizLength) {
+                  setInQuiz(false);
+                  setQuizDone({ correct: quizCorrect, total: quizLength, seconds: Math.floor((Date.now() - startRef.current) / 1000) });
+                  setFeedback(null);
+                  setInput('');
+                  return;
+                }
+                setQuizIndex(nextIndex);
+              }
+              next(category);
+            }} style={{ fontSize: '1.1rem', padding: '0.5rem 1.2rem', borderRadius: 8, cursor: 'pointer' }}>
+              {inQuiz && quizIndex + 1 >= quizLength ? 'Finish quiz' : 'Next problem'}
             </button>
           )}
         </div>
@@ -252,6 +332,18 @@ const PracticePage: React.FC = () => {
           Score: {score} / {attempted}{streak >= 3 ? ` · 🔥 ${streak} in a row` : ''}
         </p>
       </section>
+
+      <h2 style={{ marginTop: '2.5rem' }}>Math tricks worth knowing</h2>
+      <p style={{ color: '#555' }}>Shortcuts that make mental math faster — and checks that catch errors before they cost you.</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
+        {TRICKS.map((trick) => (
+          <article key={trick.title} style={{ border: '1px solid #e5e5e5', borderRadius: 12, padding: '1rem' }}>
+            <h3 style={{ marginTop: 0 }}>{trick.title}</h3>
+            <p>{trick.body}</p>
+            <p style={{ fontFamily: 'monospace', background: '#fafafa', padding: '0.5rem', borderRadius: 8 }}>{trick.example}</p>
+          </article>
+        ))}
+      </div>
 
       <p style={{ marginTop: '1.5rem', color: '#555' }}>
         Want a coach in your corner while you practice? <a href="/contact">Book a session</a> — in person in the
