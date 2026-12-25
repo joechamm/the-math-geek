@@ -41,6 +41,10 @@
         {
           "label": "Blog",
           "url": "/blog"
+        },
+        {
+          "label": "Practice",
+          "url": "/practice"
         }
       ],
       "ctaButton": {
